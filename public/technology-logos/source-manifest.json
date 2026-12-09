@@ -1,0 +1,390 @@
+{
+  "commit": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6",
+  "base": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/",
+  "technologies": [
+    {
+      "name": "JavaScript",
+      "slug": "javascript",
+      "variants": [
+        "original",
+        "plain"
+      ]
+    },
+    {
+      "name": "TypeScript",
+      "slug": "typescript",
+      "variants": [
+        "original",
+        "plain"
+      ]
+    },
+    {
+      "name": "React",
+      "slug": "react",
+      "variants": [
+        "original",
+        "original-wordmark"
+      ]
+    },
+    {
+      "name": "Next.js",
+      "slug": "nextjs",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "line",
+        "line-wordmark"
+      ]
+    },
+    {
+      "name": "Vue",
+      "slug": "vuejs",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark",
+        "line",
+        "line-wordmark"
+      ]
+    },
+    {
+      "name": "Angular",
+      "slug": "angular",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "Tailwind CSS",
+      "slug": "tailwindcss",
+      "variants": [
+        "original-wordmark",
+        "original",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "HTML5",
+      "slug": "html5",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "CSS3",
+      "slug": "css3",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "Node.js",
+      "slug": "nodejs",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark",
+        "line",
+        "line-wordmark"
+      ]
+    },
+    {
+      "name": "Python",
+      "slug": "python",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "PHP",
+      "slug": "php",
+      "variants": [
+        "original",
+        "plain"
+      ]
+    },
+    {
+      "name": "Laravel",
+      "slug": "laravel",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "line",
+        "line-wordmark"
+      ]
+    },
+    {
+      "name": "Express",
+      "slug": "express",
+      "variants": [
+        "original",
+        "original-wordmark"
+      ]
+    },
+    {
+      "name": "PostgreSQL",
+      "slug": "postgresql",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "MySQL",
+      "slug": "mysql",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "MongoDB",
+      "slug": "mongodb",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "Redis",
+      "slug": "redis",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "Flutter",
+      "slug": "flutter",
+      "variants": [
+        "original",
+        "plain"
+      ]
+    },
+    {
+      "name": "React Native",
+      "slug": "react",
+      "variants": [
+        "original",
+        "original-wordmark"
+      ]
+    },
+    {
+      "name": "Android",
+      "slug": "android",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "iOS",
+      "slug": "apple",
+      "variants": [
+        "original"
+      ]
+    },
+    {
+      "name": "Firebase",
+      "slug": "firebase",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark",
+        "line",
+        "line-wordmark"
+      ]
+    },
+    {
+      "name": "WordPress",
+      "slug": "wordpress",
+      "variants": [
+        "original",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "Shopify",
+      "slug": "shopify",
+      "variants": []
+    },
+    {
+      "name": "WooCommerce",
+      "slug": "woocommerce",
+      "variants": [
+        "original",
+        "plain",
+        "original-wordmark",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "AWS",
+      "slug": "amazonwebservices",
+      "variants": [
+        "original",
+        "plain",
+        "line"
+      ]
+    },
+    {
+      "name": "Google Cloud",
+      "slug": "googlecloud",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "Azure",
+      "slug": "azure",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "Docker",
+      "slug": "docker",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "GitHub Actions",
+      "slug": "githubactions",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "Cloudflare",
+      "slug": "cloudflare",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "Vercel",
+      "slug": "vercel",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "line",
+        "line-wordmark"
+      ]
+    },
+    {
+      "name": "Linux",
+      "slug": "linux",
+      "variants": [
+        "original",
+        "plain"
+      ]
+    },
+    {
+      "name": "OpenAI",
+      "slug": "openai",
+      "variants": []
+    },
+    {
+      "name": "LangChain",
+      "slug": "langchain",
+      "variants": []
+    },
+    {
+      "name": "n8n",
+      "slug": "n8n",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "GitHub",
+      "slug": "github",
+      "variants": [
+        "original",
+        "original-wordmark"
+      ]
+    },
+    {
+      "name": "Figma",
+      "slug": "figma",
+      "variants": [
+        "original",
+        "plain"
+      ]
+    },
+    {
+      "name": "Postman",
+      "slug": "postman",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "VS Code",
+      "slug": "vscode",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    },
+    {
+      "name": "Jira",
+      "slug": "jira",
+      "variants": [
+        "original",
+        "original-wordmark",
+        "plain",
+        "plain-wordmark"
+      ]
+    }
+  ]
+}

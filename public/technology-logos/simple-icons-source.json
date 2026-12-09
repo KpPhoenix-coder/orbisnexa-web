@@ -1,0 +1,16 @@
+{
+  "commit": "0f54c2ddbf50ec971b8ae81da3188617a0aead10",
+  "icons": [
+    {
+      "title": "Shopify",
+      "hex": "7AB55C",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/0f54c2ddbf50ec971b8ae81da3188617a0aead10/icons/shopify.svg",
+      "guidelines": "https://www.shopify.com/brand-assets"
+    },
+    {
+      "title": "LangChain",
+      "hex": "7FC8FF",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/0f54c2ddbf50ec971b8ae81da3188617a0aead10/icons/langchain.svg"
+    }
+  ]
+}
