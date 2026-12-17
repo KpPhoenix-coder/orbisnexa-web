@@ -10,8 +10,13 @@ function siteOrigin(value: string | undefined) {
 export const siteUrl = siteOrigin(process.env.NEXT_PUBLIC_SITE_URL);
 export const companyName = 'OrbisNest Technologies';
 export const brandName = 'OrbisNest';
+export const socialProfiles = {
+  LinkedIn: 'https://www.linkedin.com/company/orbisnest-technologies/',
+  Instagram: '',
+  Google: '',
+};
 export const officialProfiles = [...new Set(
-  (process.env.NEXT_PUBLIC_ORGANIZATION_PROFILES || '').split(',').map(value => value.trim()).filter(Boolean).map(value => {
+  [...Object.values(socialProfiles), ...(process.env.NEXT_PUBLIC_ORGANIZATION_PROFILES || '').split(',')].map(value => value.trim()).filter(Boolean).map(value => {
     const url = new URL(value);
     if (url.protocol !== 'https:' || url.username || url.password || url.origin === siteUrl) {
       throw new Error('Organization profiles must be external HTTPS URLs without credentials.');

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import {AnalyticsChoice} from './analytics-choice';
-import {ArrowUpRight, Mail, Phone} from 'lucide-react';
+import {ArrowUpRight, Instagram, Linkedin, Mail, Phone} from 'lucide-react';
 import {industries, services} from '@/lib/content';
-import {companyName, contactEmail} from '@/lib/site-config';
+import {companyName, contactEmail, socialProfiles} from '@/lib/site-config';
 import {FooterGroup} from './footer-group';
 import './footer.css';
 
@@ -52,6 +52,16 @@ export function Footer(){
       </nav>
       <div className="foot-legal">
         <span>© {new Date().getFullYear()} {companyName}<span className="foot-rights">. All rights reserved.</span></span>
+        <nav className="foot-social" aria-label="Social profiles">
+          {Object.entries(socialProfiles).map(([name, href]) => {
+            const icon = name === 'LinkedIn' ? <Linkedin size={17} aria-hidden/> :
+              name === 'Instagram' ? <Instagram size={18} aria-hidden/> :
+              <span aria-hidden className="foot-google">G</span>;
+            return href
+              ? <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={companyName + ' on ' + name + ' (opens in a new tab)'} title={name}>{icon}</a>
+              : <span key={name} role="img" aria-label={name + ' unavailable'} title={name + ' unavailable'}>{icon}</span>;
+          })}
+        </nav>
         <div>
           <Link href="/#faq">FAQs</Link>
           <Link href="/privacy-policy/">Privacy Policy</Link>
