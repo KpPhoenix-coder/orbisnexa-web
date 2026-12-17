@@ -59,13 +59,13 @@ export function AnalyticsChoice() {
     {open && createPortal(<aside ref={panel} tabIndex={-1} aria-labelledby="cookie-title" className={styles.panel}>
       <div className={styles.heading}>
         <Cookie size={30} strokeWidth={1.8} aria-hidden/>
-        <strong id="cookie-title">Analytics cookies</strong>
+        <strong id="cookie-title">Your cookie choices</strong>
         <Link href="/privacy-policy/">Privacy policy</Link>
       </div>
-      <p>May we use Google Analytics to count visits, inquiries and job applications?</p>
+      <p>With your permission, we use optional cookies to count page visits and form submissions.</p>
       <div className={styles.actions}>
         <button type="button" onClick={() => choose(false)}>Decline</button>
-        <button type="button" onClick={() => choose(true)}>Allow analytics</button>
+        <button type="button" onClick={() => choose(true)}>Allow cookies</button>
       </div>
     </aside>, document.body)}
   </>;
