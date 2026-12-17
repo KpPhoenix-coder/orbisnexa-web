@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {AnalyticsChoice} from './analytics-choice';
 import {ArrowUpRight, Mail, Phone} from 'lucide-react';
 import {industries, services} from '@/lib/content';
 import {companyName, contactEmail} from '@/lib/site-config';
@@ -54,6 +55,7 @@ export function Footer(){
         <div>
           <Link href="/#faq">FAQs</Link>
           <Link href="/privacy-policy/">Privacy Policy</Link>
+          <AnalyticsChoice/>
           <Link href="/terms/">Terms of Use</Link>
         </div>
       </div>

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import {services} from '@/lib/content';
 import {expertiseInquiry, hireInquiry, hireLabel, hirePath, hireSlug, hiringRoles, hiringSkills} from '@/lib/hiring';
+import {pushEvent} from '@/lib/measurement';
 import {
   emailLimit, engagementOptions, hiringEngagements, isExpertise, nameLimit,
   projectLimit, startWindows, teamSizes, validateInquiry,
@@ -176,6 +177,7 @@ export default function InquiryForm({kind}: {kind: 'project' | 'hiring'}) {
       });
       if (response.ok && (await response.json()).ok === true) {
         setStatus('sent');
+        pushEvent(hiring ? 'developer_inquiry' : 'project_inquiry');
         return;
       }
       if (response.status === 429) {

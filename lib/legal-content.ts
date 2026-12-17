@@ -63,7 +63,7 @@ export const policies: Record<PolicySlug, Policy> = {
         id: 'cookies',
         title: 'Cookies and search history',
         paragraphs: [
-          'Our website code does not set advertising cookies or run third-party analytics. The hosting service may process technical information to deliver and protect the site.',
+          'If you allow analytics, we use Google Tag Manager and Google Analytics to measure visits and successful project inquiries, developer inquiries and job applications. Google receives usage and device information and may set analytics cookies. Our conversion events contain only the type of submission. We store your choice in your browser. You can decline or withdraw consent through Cookie settings in the footer.',
           'Blog searches and filters run in your browser. The search words, topic or selected service can appear in a page URL, browser history, shared links and server logs when the page loads. Avoid putting private information in searches.',
         ],
       },

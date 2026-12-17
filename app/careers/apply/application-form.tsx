@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import {pushEvent} from '@/lib/measurement';
 import {useEffect, useRef, useState, type FormEvent, type ReactNode} from 'react';
 import {ArrowLeft, ChevronDown, CircleAlert, CircleCheck, FileUp, LoaderCircle, Send} from 'lucide-react';
 import {PhoneInput} from '@/components/phone-input';
@@ -91,7 +92,10 @@ export function ApplicationForm({slug, title, limitMB}: Props) {
         method: 'POST', body, signal: AbortSignal.timeout(60000),
       });
       const result = await response.json().catch(() => null);
-      if (response.ok && result?.ok && result.reference) setReference(result.reference);
+      if (response.ok && result?.ok && result.reference) {
+        setReference(result.reference);
+        pushEvent('job_application');
+      }
       else if (response.status === 400) showErrors(form, result?.errors || {});
       else if (response.status === 413) showErrors(form, {resume: 'Choose a PDF up to ' + limitMB + ' MB.'});
       else if (response.status === 429) setMessage('Too many attempts. Please wait 10 minutes before trying again.');
