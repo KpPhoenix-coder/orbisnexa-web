@@ -122,7 +122,7 @@ export function HomeHero({projectCount, guideCount}: {projectCount: number; guid
 const sections=[
   ['solutions','Solutions'],['about','About'],['portfolio','Portfolio'],['services','Services'],
   ['industries','Industries'],['process','Process'],['stack','Stack'],['why-us','Why us'],
-  ['testimonials','Testimonials'],
+  ['testimonials','Project highlights'],
   ['engagement','Engagement'],['developers','Hire'],['insights','Blog'],['faq','FAQ'],['contact','Contact'],
 ];
 export function SceneNavigation(){const [active,setActive]=useState('');useEffect(()=>{const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)setActive(entry.target.id)},{rootMargin:'-20% 0px -50% 0px',threshold:0});for(const [id] of sections){const section=document.getElementById(id);if(section)observer.observe(section)}return()=>observer.disconnect()},[]);return <nav className="nx-scene-nav" aria-label="Homepage sections">{sections.map(([id,title])=><a key={id} href={'#'+id} aria-label={title} aria-current={active===id?'location':undefined}><span>{title}</span><i/></a>)}</nav>}

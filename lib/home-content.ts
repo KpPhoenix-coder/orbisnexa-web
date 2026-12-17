@@ -5,7 +5,7 @@ export const homepageSeo = {
   description: `OrbisNest builds custom software, websites, mobile apps, CRM systems and AI automation in ${office.city}, ${office.country}. Explore our work and discuss your project.`,
   heading: 'Software, Web &',
   accent: 'AI Development.',
-  summary: `${companyName} builds custom software, websites, mobile apps and CRM systems${serviceAreaText ? ` for businesses in ${serviceAreaText}` : ' for businesses'}. We connect your existing tools and use AI automation for tasks such as reading invoices and routing customer enquiries.`,
+  summary: `${companyName} builds custom software, websites, mobile apps and CRM systems${serviceAreaText ? ` for businesses in ${serviceAreaText}` : ' for businesses'}. We connect your sales and accounting tools and use AI to extract invoice details and route enquiries to the right team.`,
 };
 
 export const homepageServices = [

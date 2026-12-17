@@ -6,7 +6,7 @@ export const hiring = {
   seo: {
     title: 'Hire Dedicated Developers in India',
     description: 'Hire web, mobile app, backend and AI developers in India with OrbisNest Technologies. Choose a developer or a dedicated team for your project.',
-    summary: 'Bring in a specialist for one feature or a dedicated team for your web, mobile or AI project. Our developers in Ahmedabad work in your codebase and join your regular reviews.',
+    summary: 'Hire a Laravel developer to connect your APIs, a Flutter developer to build your mobile app or a dedicated team for a product release. Our Ahmedabad team works in your repository and joins your sprint reviews.',
   },
   faqs: [
     ['Can I hire one developer for an existing project?',

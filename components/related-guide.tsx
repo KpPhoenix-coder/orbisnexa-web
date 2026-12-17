@@ -20,7 +20,8 @@ export function RelatedGuide(topic: GuideTopic) {
   const industry = 'service' in topic ? examples[topic.service] : undefined;
   const example = 'industry' in topic ? (topic.industry === 'healthcare' ? 'laborbis' : undefined)
     : topic.service === 'web-development' ? 'aamstar-tradefame'
-    : topic.service === 'software-development' ? 'laborbis' : undefined;
+    : topic.service === 'software-development' || topic.service === 'ai-automation' ? 'laborbis'
+    : topic.service === 'ui-ux-design' ? 'shri-misri-solutions' : undefined;
   const project = projects.find(item => item.slug === example);
   return <>
   <Link className="sw-guide" href={articlePath(post)}>

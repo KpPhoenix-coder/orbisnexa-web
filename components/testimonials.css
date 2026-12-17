@@ -61,7 +61,7 @@
 }
 .testimonial-meta strong {display:block;font-size:16px;font-weight:650;color:white;line-height:1.4}
 .nexa-home .testimonial-meta p {font-size:13px;color:#c3d3ea;line-height:1.5;margin-top:2px}
-.testimonial-slide blockquote {
+.testimonial-slide .project-summary {
   font-size:clamp(17px,1.36vw,21px);line-height:1.58;letter-spacing:-.012em;
   font-weight:450;color:#f6f9ff;margin:12px 0 20px;text-wrap:pretty;
 }
@@ -104,7 +104,7 @@
   .nexa-home .testimonial-heading h2 {font-size:clamp(23px,7.1vw,31px);margin-top:10px}
   .testimonial-slides {border-left:0;border-block:1px solid #dbeaff33;padding:18px 0 20px}
   .nexa-home .testimonial-meta p {font-size:12px}
-  .testimonial-slide blockquote {font-size:16px;line-height:1.55;margin:10px 0 16px}
+  .testimonial-slide .project-summary {font-size:16px;line-height:1.55;margin:10px 0 16px}
   .testimonial-controls {justify-content:space-between;gap:6px}
   .testimonial-pages button {width:clamp(24px,7vw,30px)}
 }

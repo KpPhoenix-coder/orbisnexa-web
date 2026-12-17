@@ -7,7 +7,7 @@ export const industryContent = {
   healthcare: {
     title:'Healthcare Software Development',
     description:'OrbisNest builds healthcare software for clinics and diagnostic labs, including patient portals, appointment scheduling and role-based access.',
-    summary:'Give patients a clear way to book visits and collect reports. We build software for clinics and diagnostic labs that connects reception, laboratory staff and patients.',
+    summary:'We build healthcare software for clinics and diagnostic labs. Connect appointment scheduling, sample tracking and patient reports so reception and lab staff can see the status of each visit.',
     example:'From booking to report delivery',
     steps:['Reception confirms a time slot','Lab staff review the report','The patient receives a portal notification'],
     solutions:[
@@ -24,7 +24,7 @@ export const industryContent = {
   'real-estate': {
     title:'Real Estate Software Development',
     description:'Explore real estate software development for agencies and property teams, from searchable listings to CRM lead tracking, site visits and document workflows.',
-    summary:'Keep listings, enquiries and viewings together. We build property websites and CRM tools that help agents see which homes a buyer shortlisted and when to follow up.',
+    summary:'We build property websites and real estate CRM systems for agencies. Agents can see which listings a buyer shortlisted, schedule a viewing and pick up the conversation after a site visit.',
     example:'From property search to viewing',
     steps:['A buyer requests a viewing','The CRM assigns a local agent','The agent confirms the visit and follow-up'],
     solutions:[
@@ -41,7 +41,7 @@ export const industryContent = {
   education: {
     title:'Education Software Development',
     description:'Custom education software for schools and training providers. Explore online admissions, learning portals and student dashboards from OrbisNest.',
-    summary:'Help applicants track admissions and give students one place to find coursework. We build education platforms for schools, colleges and training providers.',
+    summary:'We build admissions portals and learning platforms for schools, colleges and training providers. Applicants can track missing documents while staff review submissions in one queue.',
     example:'From application to first lesson',
     steps:['An applicant submits the required files','Admissions staff confirm enrolment','The student opens their course workspace'],
     solutions:[
@@ -58,7 +58,7 @@ export const industryContent = {
   'retail-ecommerce': {
     title:'Retail & E-commerce Software Development',
     description:'Build a custom e-commerce storefront, connect retail inventory and track orders across locations with OrbisNest software development services.',
-    summary:'Give shoppers accurate product information and help staff fulfil orders across stores and warehouses. We connect online storefronts with stock, payment and shipping systems.',
+    summary:'We connect e-commerce websites to retail inventory, payments and shipping. Staff can reserve stock for an online order before the last item sells at the counter.',
     example:'From checkout to dispatch',
     steps:['A shopper selects a product variant','The store reserves stock for the order','The warehouse shares a tracking link'],
     solutions:[
@@ -75,7 +75,7 @@ export const industryContent = {
   logistics: {
     title:'Logistics Software Development',
     description:'OrbisNest builds logistics software for dispatch teams, carriers and customers, including shipment tracking, route dashboards and partner portals.',
-    summary:'Help dispatchers spot delays and keep customers informed without a stream of status calls. We build logistics tools that connect drivers, carriers and operations teams.',
+    summary:'We build logistics software for dispatch teams, drivers and carriers. A shared shipment history helps dispatchers spot delays and lets customers check delivery progress without calling.',
     example:'From pickup to proof of delivery',
     steps:['Dispatch assigns a pickup','The driver records each milestone','The customer receives delivery confirmation'],
     solutions:[

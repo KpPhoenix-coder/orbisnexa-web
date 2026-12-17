@@ -3,7 +3,7 @@ import type {Metadata} from 'next';
 import Link from 'next/link';
 import {ArrowRight, ArrowUpRight, Cable, Globe, Smartphone, BrainCircuit, Workflow, Palette, Code2, HeartPulse, Landmark, ShoppingCart, GraduationCap, Building2, Truck, Plane, Boxes, Check, Users, MessagesSquare, ShieldCheck, LifeBuoy, ClipboardCheck, Hourglass, Mail, MessageCircle, Clock3, Wallet, Layers3} from 'lucide-react';
 import {HomeHero, SceneNavigation} from '@/components/home-interactive';
-import {Testimonials} from '@/components/testimonials';
+import {ProjectHighlights} from '@/components/testimonials';
 import {PortfolioShowcase} from '@/components/portfolio-showcase';
 import {BusinessSolutions} from '@/components/business-solutions';
 import {ArticleDirectory} from '@/components/articles';
@@ -134,7 +134,7 @@ export default function Home(){return <div className="nexa-home" id="top"><scrip
     </ul>
   </div>
 </section>
-<Testimonials/>
+<ProjectHighlights slides={projects.map(({slug,short,category,summary})=>({id:slug,name:short,category,summary}))}/>
 <section className="nx-section" id="engagement"><div className="nx-container"><Heading label="Engagement models" description="Explore the way of working that fits your scope, priorities and product.">Work with us, <span>your way.</span></Heading><div className="nx-engagement-grid">{engagement.map(({icon:Icon,title,description,points},i)=><div className={'nx-glass nx-engagement '+(i===1?'nx-featured':'')} key={title}>{i===1&&<span className="nx-featured-label">FOR ONGOING PRODUCTS</span>}<span className="nx-icon"><Icon size={26}/></span><h3>{title}</h3><p>{description}</p><ul>{points.map(p=><li key={p}><Check size={15}/>{p}</li>)}</ul><Link className="nx-link" href={'/contact/?engagement='+encodeURIComponent(title)}>Discuss {title} <ArrowRight size={15}/></Link></div>)}</div><p className="nx-engagement-note">Not sure which fits? <Link href="/contact/">Talk to us</Link> about your project.</p></div></section>
 <section className="nx-section nx-hire-section" id="developers">
   <div className="nx-container nx-split">

@@ -6,35 +6,35 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(/parkinsans-0.ttf) format('truetype');
+  src: url(/parkinsans-0.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Parkinsans';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(/parkinsans-1.ttf) format('truetype');
+  src: url(/parkinsans-1.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Parkinsans';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(/parkinsans-2.ttf) format('truetype');
+  src: url(/parkinsans-2.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Parkinsans';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(/parkinsans-3.ttf) format('truetype');
+  src: url(/parkinsans-3.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Parkinsans';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(/parkinsans-4.ttf) format('truetype');
+  src: url(/parkinsans-4.woff2) format('woff2');
 }
 :root{color-scheme:light;--font-family-base:"Parkinsans",Arial,Helvetica,sans-serif;--font-h1:56px;--font-h2:40px;--font-h3:22px;--font-body:16px;--font-small:14px;--font-caption:12px;--font-label:12px;--font-button:14px;--font-stat:40px;--line-body:1.8;--section-space:80px;--heading-gap:40px;--content-width:1320px;--page-gutter:40px;--brand-navy:#071D49;--brand-orange:#FF5000;--brand-orange-deep:#bd4109;--brand-orange-light:#ffa36b;--brand-soft:#fff2e8;--brand-border:#e0e4ec}html{scroll-behavior:smooth}body{margin:0;color:#081d40;background:white;font-family:var(--font-family-base);font-size:var(--font-body);line-height:var(--line-body)}h1,h2,h3{letter-spacing:-.045em;line-height:1.12}a,button{transition:background .18s,color .18s,transform .18s}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ff5900;outline-offset:4px}.wrap{width:min(var(--content-width),calc(100% - var(--page-gutter)*2));margin-inline:auto}.section{padding-block:var(--section-space)}.eyebrow{font-size:var(--font-label);font-weight:700;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-orange-deep)}.btn{@apply inline-flex items-center justify-center gap-2 rounded-lg bg-orange px-6 py-4 font-bold text-navy hover:bg-orange/80}.outline-btn{@apply inline-flex items-center justify-center gap-2 rounded-lg border border-current px-6 py-4 font-bold}.tile{@apply rounded-2xl border border-slate-200 bg-white p-7 hover:border-orange}.field{@apply w-full rounded-lg border border-slate-300 bg-white p-3 text-ink}.prose-copy p{margin-bottom:20px;line-height:var(--line-body);font-size:var(--font-body);color:#64748b}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 

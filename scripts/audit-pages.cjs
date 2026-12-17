@@ -22,6 +22,7 @@ const external = new Set();
 const assets = new Set();
 const social = new Map();
 const errors = [];
+if (origin === 'https://www.orbisnest.com') errors.push('The www host redirects. Set NEXT_PUBLIC_SITE_URL to https://orbisnest.com and rebuild.');
 const clean = text => text.replace(/\s+/g,' ').trim();
 const unique = (list, label) => {
   const seen = new Set();
@@ -107,6 +108,19 @@ for (const url of urls) {
       if (route !== to.pathname) links.add(to.pathname);
     }
   }
+  for (const link of all('link[rel="preload"][as="font"]')) {
+    const font = link.getAttribute('href') || '';
+    check(link.hasAttribute('crossorigin') || link.hasAttribute('crossOrigin'), 'missing font CORS ' + font);
+    if (font.startsWith('/')) assets.add(font);
+  }
+  if (route === '/') {
+    const hero = all('#hero-panel img')[0];
+    check(hero && hero.getAttribute('loading') !== 'lazy' &&
+      (hero.getAttribute('fetchPriority') || hero.getAttribute('fetchpriority')) === 'high',
+      'first hero image should load at high priority');
+    check(!raw.includes('the first hour of every Monday') && !raw.includes('They even kept our colour codes'),
+      'unapproved client quote');
+  }
   for (const img of all('img')) {
     const src = img.getAttribute('src');
     check(src && img.hasAttribute('alt') && +img.getAttribute('width') && +img.getAttribute('height'), 'image markup ' + src);
@@ -150,7 +164,11 @@ for (const url of urls) {
   for (const item of faq) {
     check(visible.includes(clean(item.name)) && visible.includes(clean(item.acceptedAnswer.text)), 'FAQ copy ' + item.name);
   }
-  report.push({route,title,description,h1,canonical,image,types:[...new Set(graph.map(n=>n['@type']))],
+  const initialImages = all('img').filter(img => img.getAttribute('loading') !== 'lazy');
+  report.push({route,title,description,h1,canonical,image,
+    htmlBytes: Buffer.byteLength(raw), eagerImages: initialImages.length,
+    highPriorityImages: initialImages.filter(img => (img.getAttribute('fetchPriority') || img.getAttribute('fetchpriority')) === 'high').length,
+    types:[...new Set(graph.map(n=>n['@type']))],
     headings:headings.map(h=>h.tagName),words:visible.split(' ').length,faq:faq.length,links:[...links]});
 }
 function oneOfForms(route) {return route === '/contact/' || route === '/hire-developers/inquiry/';}

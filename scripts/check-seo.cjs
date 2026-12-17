@@ -110,7 +110,8 @@ assert.equal(new Set(serviceContent.serviceCatalog.map(service => service.seo.ti
 const technologyLookup = new Map(configured('lib/technologies.ts').technologyGroups.flatMap(group => group.items).map(item => [item.name, item.logo]));
 for (const service of serviceContent.serviceDetails) {
   assert.equal(service.solutions.length, 6);
-  assert.equal(service.faqs.length, 6);
+  assert(service.faqs.length >= 6);
+  assert.equal(new Set(service.faqs.map(([question]) => question)).size, service.faqs.length);
   assert.equal(service.process.length, 5);
   assert.equal(service.benefits.length, 3);
   const servicePath = '/services/' + service.slug + '/';
@@ -261,7 +262,11 @@ for (const service of emptyServiceContent.serviceDetails) {
   assert(text.includes(service.heading.join(' ')), 'The service H1 must match its content');
   assert(text.includes(serviceGraph.find(item => item['@type'] === 'Service').description), 'Service schema description must be visible');
   const questions = serviceGraph.find(item => item['@type'] === 'FAQPage').mainEntity;
-  assert.equal(questions.length, 6);
+  assert.equal(questions.length, service.faqs.length);
+  service.faqs.forEach(([label, answer], index) => {
+    assert.equal(questions[index].name, label);
+    assert.equal(questions[index].acceptedAnswer.text, answer);
+  });
   for (const question of questions) {
     assert(text.includes(question.name), 'Service FAQ question must be visible: ' + service.slug);
     assert(text.includes(question.acceptedAnswer.text), 'Service FAQ answer must be visible: ' + service.slug);

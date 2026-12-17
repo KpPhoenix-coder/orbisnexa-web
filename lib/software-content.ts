@@ -5,7 +5,7 @@ export const softwareServiceName = 'Custom Software Development';
 export const softwareSeo = {
   title: 'Custom Software Development Services | OrbisNest',
   description: 'Build business applications, SaaS platforms and connected workflows with OrbisNest. Explore custom software development, integrations, testing and support.',
-  summary: `OrbisNest Technologies provides custom software development${serviceAreaText ? ' for businesses in ' + serviceAreaText : ''}. We build SaaS platforms and internal tools for tasks such as registering patients, approving orders and tracking payments. We connect them to your existing systems.`,
+  summary: `OrbisNest Technologies provides custom software development${serviceAreaText ? ' for businesses in ' + serviceAreaText : ''}. We build SaaS platforms and internal tools around your approval rules and reporting needs. For example, LabOrbis lets diagnostic labs track samples, issue reports and manage billing in one workspace.`,
 };
 
 export const softwareSolutions = [

@@ -18,4 +18,4 @@ export const metadata:Metadata={
   ...(siteUrl?{metadataBase:new URL(siteUrl)}:{}),
 };
 export const viewport:Viewport={width:'device-width',initialScale:1,themeColor:'#071D49'};
-export default function Layout({children}:{children:React.ReactNode}){return <html lang="en" data-scroll-behavior="smooth"><body><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Header/><main id="main" tabIndex={-1}>{children}</main><Footer/></body></html>}
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en" data-scroll-behavior="smooth"><head><link rel="preload" href="/parkinsans-4.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head><body><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Header/><main id="main" tabIndex={-1}>{children}</main><Footer/></body></html>}

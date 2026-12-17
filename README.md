@@ -12,7 +12,7 @@ if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
 npm run dev
 ```
 
-Open http://localhost:3000. The site defaults to https://www.orbisnest.com and info@orbisnest.com. Override NEXT_PUBLIC_SITE_URL and NEXT_PUBLIC_CONTACT_EMAIL in .env.local as needed. Restart the dev server after changes.
+Open http://localhost:3000. The site defaults to https://orbisnest.com and info@orbisnest.com. Override NEXT_PUBLIC_SITE_URL and NEXT_PUBLIC_CONTACT_EMAIL in .env.local as needed. Restart the dev server after changes.
 
 ## Build and hosting
 
@@ -95,7 +95,7 @@ Content organization reference: https://solguruz.com/ (service/industry/resource
 
 [Read the site audit](docs/seo-audit.md) and [inspect each page’s title, description, canonical URL and search intent](docs/seo-pages.md). These reports are snapshots. Run the checks below after a content change.
 
-- Set `NEXT_PUBLIC_SITE_URL` to the canonical HTTPS origin, with no path. The default is `https://www.orbisnest.com`. Rebuild after changing public settings. Use the public contact email only for website and organization metadata.
+- Set `NEXT_PUBLIC_SITE_URL` to the canonical HTTPS origin, with no path. The default is `https://orbisnest.com`. Rebuild after changing public settings. Use the public contact email only for website and organization metadata.
 - Edit the office and phone in `lib/site-config.ts`. The service area defaults to Ahmedabad and India. Override `NEXT_PUBLIC_SEO_CITY` and comma-separated `NEXT_PUBLIC_SEO_COUNTRIES` for confirmed markets. An empty setting omits that part of the service area. New markets do not create additional office addresses.
 - Keep search copy with the page data in `lib/*-content.ts`, `lib/articles.ts` and `lib/guides/`. Both contact page records live in `lib/seo.ts`. Shared helpers generate canonical, Open Graph, X and JSON-LD fields before hydration. Use `serializeJsonLd` for embedded data.
 - Add new standalone routes to `app/sitemap.ts` and `app/llms.txt/route.ts`. New articles appear automatically. Use `published` only for a known publication date. Keep `updated` accurate. Related project and guide links live in `lib/related-work.ts`.

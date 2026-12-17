@@ -39,7 +39,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
     seo: {
       title: 'Website & Web App Development Services | OrbisNest',
       description: 'Build a responsive website, online store or customer portal with OrbisNest. Compare CMS options and connect forms, payments and CRM tools.',
-      summary: summary('website and web application development', 'We design responsive business websites, online stores and customer portals. Customers can request quotes, place orders or check an account while your team manages content in a CMS.'),
+      summary: summary('website and web application development', 'We build responsive websites, online stores and customer portals. Buyers can compare products and request a quote while your team manages the catalogue and tracks enquiries in your CRM.'),
     },
     action: 'Discuss your website',
     benefits: [
@@ -90,7 +90,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
       ['Can our team update the website content?', 'Yes. We can discuss a CMS, reusable page templates and an editing workflow for your team. The right approach depends on what you need to update and how much control different editors should have.'],
       ['Is SEO included in website development?', 'We can include technical and on-page foundations such as descriptive metadata, headings, internal links, sitemap and relevant structured data. Search rankings and indexing are controlled by search providers and are not guaranteed.'],
       ['Can you redesign an existing website?', 'Yes. We review the current website, content, integrations and visitor journeys before agreeing on a redesign. When URLs change, we discuss a redirect plan and the steps needed to preserve useful content and navigation.'],
-      ['What affects the cost and timeline of a website?', 'The number of pages, design requirements, content preparation, CMS features, integrations and review process affect the cost and timeline. We agree on scope, milestones and responsibilities before development.'],
+      ['What affects the cost and timeline of a website?', 'A brochure site can use a few reusable layouts. A store also needs product imports, checkout and payment testing. Share your page list, sample content and integrations so we can estimate each milestone.'],
     ],
     related: ['ui-ux-design', 'api-integration', 'maintenance-support'],
     contactHeading: ['Your next website.', 'Let’s shape the experience.'],
@@ -102,7 +102,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
     seo: {
       title: 'Custom CRM Development Services | OrbisNest',
       description: 'Plan a custom CRM with OrbisNest. Migrate customer data, route website leads, manage sales follow-ups and track pipeline performance.',
-      summary: summary('custom CRM development', 'We map how your team qualifies leads, assigns follow-ups and approves quotes. Your CRM can import existing records and connect website enquiries to the right salesperson.'),
+      summary: summary('custom CRM development', 'We connect website enquiries to your sales pipeline. A custom CRM can assign each lead, show overdue follow-ups and route quotes to a manager for approval.'),
     },
     action: 'Discuss your CRM project',
     benefits: [
@@ -154,6 +154,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
       ['Can the CRM connect to our website and other business tools?', 'Yes. We can review the APIs and access options for website forms, communication tools and other systems. We agree on which records should move between systems and how updates and errors should be handled.'],
       ['How are CRM permissions handled?', 'We discuss what each user role needs to view, create and change. Permissions are then planned around those responsibilities and tested against the agreed customer data and workflows.'],
       ['Do you help with CRM onboarding and ongoing improvements?', 'Onboarding guidance, documentation and future improvements can be included in the project agreement. We discuss how the team will adopt the CRM and what maintenance and support it will need.'],
+      ['What determines the cost of a custom CRM?', 'Data cleanup, permissions and integrations affect the estimate. A list of spreadsheet columns and sales stages helps us plan migration and identify what can wait until a second release.'],
     ],
     related: ['software-development', 'api-integration', 'ai-automation'],
     contactHeading: ['Your sales process.', 'A CRM shaped around it.'],
@@ -165,7 +166,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
     seo: {
       title: 'AI Automation & AI Assistant Development | OrbisNest',
       description: 'Automate invoice processing and customer support with OrbisNest. Build AI assistants that use approved documents and flag uncertain answers for review.',
-      summary: summary('AI automation and assistant development', 'We build AI assistants that answer questions from approved documents, extract invoice details and route uncertain cases to a person for review.'),
+      summary: summary('AI automation and assistant development', 'We build AI assistants that answer questions from approved documents. For invoice processing, we extract key fields and flag uncertain amounts for staff to check before updating your records.'),
     },
     action: 'Discuss an automation idea',
     benefits: [
@@ -217,6 +218,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
       ['How do you evaluate AI output quality?', 'We agree on representative examples and review criteria for the task. Evaluation can consider answer usefulness, extraction quality, failure cases, latency and operating cost before the workflow is expanded.'],
       ['How do you handle sensitive information in an AI workflow?', 'We discuss the information the workflow needs, who can access it, the providers involved and the hosting requirements. Data handling and security responsibilities are agreed before implementation.'],
       ['Can people approve actions before an automation runs?', 'Yes. Approval steps, escalation paths and manual fallback options can be included where the task requires them. We agree on which actions can run automatically and which need a person to review.'],
+      ['How do you estimate an AI automation project?', 'We separate the cost of building and testing the workflow from ongoing usage. Document volume, model choice and the number of cases that need human review all affect running costs.'],
     ],
     related: ['api-integration', 'software-development', 'crm-development'],
     contactHeading: ['A repetitive task.', 'A useful place to start.'],
@@ -228,7 +230,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
     seo: {
       title: 'Mobile App Development Services | OrbisNest',
       description: 'Build Android and iOS apps for customers or field teams. OrbisNest plans offline access, API integration, device testing and app store releases.',
-      summary: summary('mobile app development', 'We build Android and iOS apps for customers and field teams. We plan what works offline, how updates sync with your backend and which devices to test before release.'),
+      summary: summary('mobile app development', 'We build Android and iOS apps for customers and field teams. A driver can record a delivery offline, for example, and sync it with your dispatch system when coverage returns.'),
     },
     action: 'Discuss your app idea',
     benefits: [
@@ -279,7 +281,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
       ['Can the app connect to our existing business software?', 'Yes. We can review the APIs, authentication and data access available in your existing systems, then plan the app connections and synchronization behaviour around them.'],
       ['Can the app work with limited connectivity?', 'Offline or intermittent connectivity can be considered during planning. We discuss which data and actions need to work without a connection and how changes should synchronize when connectivity returns.'],
       ['Do you help with app store submissions?', 'Release preparation and submission support can be included in the project scope. Developer account access, listing content and store requirements are discussed in advance. Store approval is controlled by the platform providers.'],
-      ['What determines the app development cost and timeline?', 'Features, platforms, design, device integrations, backend systems and testing coverage affect cost and timeline. We agree on priorities and a delivery plan after reviewing those requirements.'],
+      ['What determines the app development cost and timeline?', 'A connected booking app and an offline field app need different testing plans. Share the first user journey, supported devices and available APIs so we can estimate design, development, device testing and store submission.'],
     ],
     related: ['ui-ux-design', 'api-integration', 'maintenance-support'],
     contactHeading: ['Your next app.', 'An experience worth using.'],
@@ -291,7 +293,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
     seo: {
       title: 'UI/UX & Product Design Services | OrbisNest',
       description: 'Test a website or mobile app before development. OrbisNest designs user flows, wireframes, interactive prototypes and reusable UI components.',
-      summary: summary('UI/UX and product design', 'We map the steps in a task, from signing up to completing a purchase. We test wireframes and clickable prototypes with users before handing reusable components to developers.'),
+      summary: summary('UI/UX and product design', 'We test clickable prototypes of tasks such as booking a visit or completing checkout. Your developers get reusable components and designs for loading, error and success states.'),
     },
     action: 'Discuss your design project',
     benefits: [
@@ -342,6 +344,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
       ['Will the designs cover mobile and desktop?', 'Responsive layouts and relevant interaction states can be included in scope. We agree on the target screen sizes, platforms and key pages or screens at the start.'],
       ['Do you create design systems and reusable components?', 'We can define typography, colors, spacing, components and usage guidance for a consistent product. The depth of the design system depends on your product and implementation needs.'],
       ['How are design files handed over to developers?', 'We agree on the design files, reusable components, states and implementation notes needed for handover. Responsive behaviour and any open design decisions are reviewed with the development team.'],
+      ['How is a UI/UX design project priced?', 'We estimate the number of user journeys, screen states and testing rounds. A checkout flow, for example, needs designs for a declined payment and an empty basket as well as a successful order.'],
     ],
     related: ['web-development', 'mobile-app-development', 'software-development'],
     contactHeading: ['Your product idea.', 'A clearer experience.'],
@@ -353,7 +356,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
     seo: {
       title: 'API Integration & Development Services | OrbisNest',
       description: 'Connect your CRM, website and order systems with REST APIs and webhooks. OrbisNest helps plan data mapping, retries and duplicate prevention.',
-      summary: summary('API integration and development', 'We connect your CRM, website and order management software using REST APIs and webhooks. We plan how to handle failed updates, duplicate events and conflicting records.'),
+      summary: summary('API integration and development', 'We connect websites, payment providers and CRMs with REST APIs and webhooks. We plan how to retry failed updates without creating duplicate orders or customer records.'),
     },
     action: 'Discuss your integration',
     benefits: [
@@ -405,6 +408,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
       ['How do you handle failed requests and duplicate events?', 'We plan failure handling around the workflow. This can include validation, retries, duplicate detection, reconciliation and alerts, depending on the systems involved and the consequences of a missed or repeated action.'],
       ['Can integrations update information in real time?', 'Update timing depends on provider support, webhooks, polling limits and the application requirements. We agree on the expected freshness of information and the method each connection can support.'],
       ['Who maintains the integration when a provider changes its API?', 'Maintenance responsibilities are defined in the project agreement. We discuss monitoring, provider change notices, documentation and the process for updating or testing a connection.'],
+      ['What affects API integration costs?', 'A one-way lead transfer usually takes less work than keeping two systems in sync. API documentation, data volume, access to a test environment and rules for conflicting updates help us estimate the work.'],
     ],
     related: ['crm-development', 'ai-automation', 'software-development'],
     contactHeading: ['Your business tools.', 'A more connected workflow.'],
@@ -416,7 +420,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
     seo: {
       title: 'Software Maintenance & Support Services | OrbisNest',
       description: 'Get software maintenance and support for existing websites and apps. Plan bug fixes, performance checks, backups and releases with OrbisNest.',
-      summary: summary('software maintenance and support', 'We review your website or application, prioritise bug fixes and plan releases. We agree on monitoring, backup checks, response times and who handles each issue.'),
+      summary: summary('software maintenance and support', 'We review your code and recent incidents, prioritise fixes and plan releases. Together we agree on monitoring, backup checks and response times for your website or app.'),
     },
     action: 'Discuss application support',
     benefits: [
@@ -468,6 +472,7 @@ export const serviceDetails: readonly ServiceDetailContent[] = [
       ['How are bug fixes and improvements prioritized?', 'We review the impact, reproducibility, urgency and dependencies of each issue or request. Priorities and release plans are then agreed with your team.'],
       ['Can maintenance include new features?', 'Yes. Focused feature enhancements can be planned alongside maintenance. We agree on the scope, testing and delivery approach so that ongoing support and new development have clear priorities.'],
       ['What access do you need to assess an existing application?', 'The review may require source code, dependency information, deployment documentation and appropriate access to a non-production environment. We discuss the minimum access needed and how it should be managed before starting.'],
+      ['Should we choose ongoing support or a one-time fix?', 'A specific defect with clear steps to reproduce it can suit a fixed scope. For regular releases or ongoing monitoring, agree on support hours, response targets and a monthly workload before comparing costs.'],
     ],
     related: ['software-development', 'api-integration', 'web-development'],
     contactHeading: ['Your existing application.', 'A clearer plan for its future.'],

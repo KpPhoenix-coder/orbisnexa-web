@@ -20,7 +20,7 @@ export default {
   images: {unoptimized: true},
   distDir: process.env.NEXT_DIST_DIR || ".next",
   env: {
-    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || "https://www.orbisnest.com",
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || "https://orbisnest.com",
     NEXT_PUBLIC_CONTACT_EMAIL: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@orbisnest.com",
     NEXT_PUBLIC_SEO_CITY: process.env.NEXT_PUBLIC_SEO_CITY ?? "Ahmedabad",
     NEXT_PUBLIC_SEO_COUNTRIES: process.env.NEXT_PUBLIC_SEO_COUNTRIES ?? "India",
