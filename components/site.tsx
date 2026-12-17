@@ -63,7 +63,7 @@ export function Header(){
       else if(mobile){close();toggle.current?.focus()}
     }}>
     <div className="site-container header-inner">
-      <Link href="/" aria-label="OrbisNest home"><img src="/responsive/orbisnest-logo-540.webp" alt="OrbisNest Technologies" className="site-logo" width={180} height={60}/></Link>
+      <Link href="/" aria-label="OrbisNest home"><img src="/responsive/orbisnest-logo-540.webp" srcSet="/responsive/orbisnest-logo-360.webp 360w, /responsive/orbisnest-logo-540.webp 540w" sizes="180px" alt="OrbisNest Technologies" className="site-logo" width={180} height={60}/></Link>
       <button ref={toggle} className="site-menu-button" aria-label={mobile?'Close menu':'Open menu'} aria-expanded={mobile}
         aria-controls="main-navigation" onClick={()=>{setMobile(!mobile);setExpanded('')}}>
         {mobile?<X size={21}/>:<Menu size={21}/>}

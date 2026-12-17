@@ -1,6 +1,6 @@
 /* Shared service layout: brand, typography and spacing follow the site tokens. */
 .software-page{--sw-muted:#5e697e;position:relative;isolation:isolate;background:#f7f8fb;color:var(--brand-navy)}
-.software-page:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/scene-particles.svg') center top/1440px auto repeat-y;opacity:.18}
+.software-page:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/responsive/scene-particles.webp') center top/1440px auto repeat-y;opacity:.18}
 .software-page *{box-sizing:border-box}
 .sw-container{width:min(var(--content-width),calc(100% - var(--page-gutter)*2));margin-inline:auto}
 .sw-section{padding-block:var(--section-space);position:relative;scroll-margin-top:100px}

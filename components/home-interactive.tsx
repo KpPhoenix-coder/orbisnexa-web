@@ -4,13 +4,12 @@ import {useEffect,useRef,useState} from 'react';
 import {ArrowRight,ArrowUpRight,Search,Pause,Play,X} from 'lucide-react';
 import {services} from '@/lib/content';
 import {projectImage} from '@/lib/image-sources';
-import {homepageSeo} from '@/lib/home-content';
 
 const heroSlides = [
   {title:'Software', image:projectImage('laborbis'), alt:'LabOrbis laboratory dashboard and mobile login'},
   {title:'Web & Apps', image:projectImage('aamstar'), alt:'Aamstar TradeFame export catalogue on desktop, tablet and mobile'},
   {title:'Services', image:{
-    src:'/hero-services.webp', srcSet:'/responsive/hero-services-672.webp 672w, /hero-services.webp 1200w', width:1200, height:800,
+    src:'/hero-services.webp', srcSet:'/responsive/hero-services-672.webp 672w, /responsive/hero-services-784.webp 784w, /hero-services.webp 1200w', width:1200, height:800,
   }, alt:'A product team reviewing mobile app wireframes'},
 ];
 
@@ -44,7 +43,16 @@ function ServiceFinder({onOpen}:{onOpen:()=>void}) {
   </div>;
 }
 
-function HeroShowcase(){
+export function HeroShowcase(){
+  const root=useRef<HTMLDivElement>(null);
+  const [visible,setVisible]=useState(false);
+  useEffect(()=>{
+    const element=root.current;
+    if(!element)return;
+    const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));
+    observer.observe(element);
+    return ()=>observer.disconnect();
+  },[]);
   const [active,setActive]=useState(0);
   const [paused,setPaused]=useState(false);
   useEffect(()=>{
@@ -55,12 +63,12 @@ function HeroShowcase(){
     return ()=>reduced.removeEventListener('change',stop);
   },[]);
   useEffect(()=>{
-    if(paused)return;
+    if(paused || !visible)return;
     const timer=window.setInterval(()=>setActive(i=>(i+1)%heroSlides.length),8000);
     return ()=>window.clearInterval(timer);
-  },[paused]);
+  },[paused,visible]);
   const select=(i:number)=>{setActive(i);setPaused(true)};
-  return <div className="nx-showcase">
+  return <div ref={root} className="nx-showcase">
     <div className="nx-showcase-panel" id="hero-panel" role="tabpanel" aria-labelledby={'hero-tab-'+active} tabIndex={0}
       onFocus={()=>setPaused(true)}>
       {heroSlides.map(({image,alt},i)=>
@@ -95,34 +103,20 @@ function HeroShowcase(){
   </div>;
 }
 
-export function HomeHero({projectCount, guideCount}: {projectCount: number; guideCount: number}){
-  return <section className="nx-hero" aria-label="OrbisNest digital solutions">
-    <div className="nx-container nx-hero-layout">
-      <div className="nx-hero-copy">
-        <p className="nx-eyebrow">Software, web, mobile, CRM & AI development</p>
-        <div className="nx-hero-text">
-          <h1>{homepageSeo.heading} <br/><span>{homepageSeo.accent}</span></h1>
-          <p>{homepageSeo.summary}</p>
-        </div>
-        <div className="nx-hero-actions">
-          <Link className="nx-button" href="/contact/">Start your project <ArrowRight size={17}/></Link>
-          <Link className="nx-button nx-button-outline" href="#services">Explore services</Link>
-        </div>
-        <div className="nx-hero-stats">
-          {[[services.length,'Services'],[projectCount,'Projects'],[guideCount,'Guides']].map(([n,t])=>
-            <div className="nx-glass" key={t}><strong>{n}</strong><span>{t}</span></div>
-          )}
-        </div>
-      </div>
-      <HeroShowcase/>
-    </div>
-  </section>;
-}
-
 const sections=[
   ['solutions','Solutions'],['about','About'],['portfolio','Portfolio'],['services','Services'],
   ['industries','Industries'],['process','Process'],['stack','Stack'],['why-us','Why us'],
   ['testimonials','Project highlights'],
   ['engagement','Engagement'],['developers','Hire'],['insights','Blog'],['faq','FAQ'],['contact','Contact'],
 ];
-export function SceneNavigation(){const [active,setActive]=useState('');useEffect(()=>{const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)setActive(entry.target.id)},{rootMargin:'-20% 0px -50% 0px',threshold:0});for(const [id] of sections){const section=document.getElementById(id);if(section)observer.observe(section)}return()=>observer.disconnect()},[]);return <nav className="nx-scene-nav" aria-label="Homepage sections">{sections.map(([id,title])=><a key={id} href={'#'+id} aria-label={title} aria-current={active===id?'location':undefined}><span>{title}</span><i/></a>)}</nav>}
+export function SceneNavigation(){
+  useEffect(()=>{
+    const stack=document.getElementById('stack');
+    if(!stack)return;
+    const observer=new IntersectionObserver(([entry])=>{
+      stack.classList.toggle('is-offscreen',!entry.isIntersecting);
+    },{rootMargin:'150px'});
+    observer.observe(stack);
+    return ()=>{observer.disconnect();stack.classList.remove('is-offscreen')};
+  },[]);
+  const [active,setActive]=useState('');useEffect(()=>{const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)setActive(entry.target.id)},{rootMargin:'-20% 0px -50% 0px',threshold:0});for(const [id] of sections){const section=document.getElementById(id);if(section)observer.observe(section)}return()=>observer.disconnect()},[]);return <nav className="nx-scene-nav" aria-label="Homepage sections">{sections.map(([id,title])=><a key={id} href={'#'+id} aria-label={title} aria-current={active===id?'location':undefined}><span>{title}</span><i/></a>)}</nav>}

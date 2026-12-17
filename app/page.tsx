@@ -2,7 +2,8 @@ import {DeliveryProcess} from '@/components/delivery-process';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {ArrowRight, ArrowUpRight, Cable, Globe, Smartphone, BrainCircuit, Workflow, Palette, Code2, HeartPulse, Landmark, ShoppingCart, GraduationCap, Building2, Truck, Plane, Boxes, Check, Users, MessagesSquare, ShieldCheck, LifeBuoy, ClipboardCheck, Hourglass, Mail, MessageCircle, Clock3, Wallet, Layers3} from 'lucide-react';
-import {HomeHero, SceneNavigation} from '@/components/home-interactive';
+import {services} from '@/lib/content';
+import {HeroShowcase, SceneNavigation} from '@/components/home-interactive';
 import {ProjectHighlights} from '@/components/testimonials';
 import {PortfolioShowcase} from '@/components/portfolio-showcase';
 import {BusinessSolutions} from '@/components/business-solutions';
@@ -54,7 +55,31 @@ const facts = [
   [engagement.length, 'Engagement models'],
   [posts.filter(post => post.industry).length, 'Industry guides'],
 ];
-export default function Home(){return <div className="nexa-home" id="top"><script id="homepage-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(homepageStructuredData())}}/><div className="nx-particles" aria-hidden="true"/><SceneNavigation/><HomeHero projectCount={projects.length} guideCount={posts.length}/>
+function HomeHero({projectCount, guideCount}: {projectCount: number; guideCount: number}){
+  return <section className="nx-hero" aria-label="OrbisNest digital solutions">
+    <div className="nx-container nx-hero-layout">
+      <div className="nx-hero-copy">
+        <p className="nx-eyebrow">Software, web, mobile, CRM & AI development</p>
+        <div className="nx-hero-text">
+          <h1>{homepageSeo.heading} <br/><span>{homepageSeo.accent}</span></h1>
+          <p>{homepageSeo.summary}</p>
+        </div>
+        <div className="nx-hero-actions">
+          <Link className="nx-button" href="/contact/">Start your project <ArrowRight size={17}/></Link>
+          <Link className="nx-button nx-button-outline" href="#services">Explore services</Link>
+        </div>
+        <div className="nx-hero-stats">
+          {[[services.length,'Services'],[projectCount,'Projects'],[guideCount,'Guides']].map(([n,t])=>
+            <div className="nx-glass" key={t}><strong>{n}</strong><span>{t}</span></div>
+          )}
+        </div>
+      </div>
+      <HeroShowcase/>
+    </div>
+  </section>;
+}
+
+export default function Home(){return <div className="nexa-home" id="top"><script id="homepage-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(homepageStructuredData())}}/><link rel="preload" as="image" href="/responsive/scene-particles.webp"/><div className="nx-particles" aria-hidden="true"/><SceneNavigation/><HomeHero projectCount={projects.length} guideCount={posts.length}/>
 <BusinessSolutions/>
 <section className="nx-section nx-about" id="about"><div className="nx-container nx-split"><div><p className="nx-eyebrow">Who we are</p><h2>A software team <br/>in <span>Ahmedabad, India.</span></h2><p className="nx-description">OrbisNest Technologies is a software development company based in Ahmedabad. Our work includes <Link className="underline" href="/portfolio/laborbis/">LabOrbis laboratory software</Link> and a <Link className="underline" href="/portfolio/workpaper/">website for an Australian accounting firm</Link>.</p><p className="nx-description">For teams outside India, we agree on meeting hours, review milestones and handover documents before development starts. You can bring in a specialist or ask us to manage the full build.</p><Link className="nx-link" href="/about/">More about OrbisNest <ArrowRight size={16}/></Link></div><div><div className="nx-stat-grid">{facts.map(([n,t])=><div className="nx-stat nx-glass" key={t}><strong>{n}</strong><span>{t}</span></div>)}</div></div></div></section>
 <PortfolioShowcase/>

@@ -2,6 +2,7 @@
 const staticExport = process.env.npm_lifecycle_event === "build:static";
 
 export default {
+  experimental: {inlineCss: true},
   ...(staticExport ? {output: "export"} : {}),
   ...(!staticExport && {
     async redirects() {

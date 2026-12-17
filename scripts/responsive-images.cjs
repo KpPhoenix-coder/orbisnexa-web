@@ -11,6 +11,14 @@ async function render(file, name, width, quality = 82) {
 
 async function generate() {
   await mkdir(path.join(root, 'responsive'), {recursive: true});
+  // Rasterize the SVG filters once at build time instead of on each visitor's device.
+  await sharp(path.join(root, 'scene-particles.svg')).webp({lossless: true})
+    .toFile(path.join(root, 'responsive', 'scene-particles.webp'));
+  await render('logo.png', 'orbisnest-logo', 360, 94);
+  await render('hero-services.webp', 'hero-services', 784);
+  for (const name of ['laborbis', 'aamstar']) {
+    await render('portfolio/' + name + '.webp', name, 960, 86);
+  }
   await render('logo.png', 'orbisnest-logo', 540, 94);
   for (const name of ['hero-services', 'why-orbisnest']) {
     await render(name + '.webp', name, 672);

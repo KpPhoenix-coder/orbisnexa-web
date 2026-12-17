@@ -34,7 +34,7 @@ export function Footer(){
                                       0     0     0    1  0"/>
             </filter>
           </svg>
-          <img src="/responsive/orbisnest-logo-540.webp" loading="lazy" decoding="async" alt={companyName} width={180} height={60}/>
+          <img src="/responsive/orbisnest-logo-540.webp" srcSet="/responsive/orbisnest-logo-360.webp 360w, /responsive/orbisnest-logo-540.webp 540w" sizes="180px" loading="lazy" decoding="async" alt={companyName} width={180} height={60}/>
         </Link>
         <p>Where Intelligence Meets Innovation</p>
         <address className="foot-contact">

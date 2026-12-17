@@ -38,7 +38,7 @@ export function ArticleDirectory() {
       <div className="guide-grid">
         {articles.map((post, i) => (
           <article key={post.slug} className={i === 0 ? 'guide-lead' : 'guide-story'}>
-            <Link className="guide-card" href={articlePath(post)} aria-labelledby={'guide-' + post.slug}>
+            <Link className="guide-card" href={articlePath(post)}>
               <div className="guide-frame">
                 <Photo post={post} sizes={i === 0
                   ? '(max-width: 900px) 100vw, (max-width: 1400px) 50vw, 666px'
