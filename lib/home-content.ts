@@ -22,8 +22,10 @@ export const supportingServices = [
   {slug: 'maintenance-support', title: 'Maintenance & Support', description: 'Fix bugs, improve performance and plan updates for your website or app.'},
 ];
 
+export const companyDescription = `${companyName} is a software development company based in ${office.city}, ${office.region}, ${office.country}. We build custom software, websites, mobile apps and CRM systems. Our team also provides UI/UX design, API integration, AI automation and ongoing maintenance.`;
+
 export const homepageFaqs = [
-  ['What services does OrbisNest Technologies provide?', 'OrbisNest Technologies provides custom software development, website and web app development, mobile app development, CRM development, AI automation, UI/UX design, API integration, and maintenance and support. The scope and deliverables are agreed around your business requirements.'],
+  ['What is OrbisNest and what services does it offer?', companyDescription],
   ['Can you build custom software or a CRM around our business process?', 'Yes. We start by mapping your users, sales stages, data and approval workflows. A custom application or CRM can then be designed around the required features, permissions, reporting and connections to your existing systems.'],
   ['How can AI automation help with everyday business work?', 'AI automation can help with document processing, finding information and repetitive workflows. We identify a defined use case, prototype with representative data, and evaluate accuracy, operating cost and human review requirements before expanding it.'],
   ['How long does a software, website or mobile app project take?', 'The timeline depends on scope, design requirements, integrations and technical complexity. During discovery, we agree on priorities, milestones and dependencies so the delivery plan reflects the work your project needs.'],

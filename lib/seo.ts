@@ -7,9 +7,9 @@ import {industriesOverviewSeo, industryContent} from './industry-content';
 import {policies, type PolicySlug} from './legal-content';
 import {portfolioSeo, portfolioFaqs, projects, projectPath, type Project} from './portfolio-content';
 import type {Metadata} from 'next';
-import {absoluteUrl, companyName, contactEmail, office, officePhone, serviceArea, seoCity, seoCountries} from './site-config';
+import {absoluteUrl, brandName, companyName, contactEmail, office, officePhone, officialProfiles, serviceArea, seoCity, seoCountries} from './site-config';
 import {hireInquiry, hireLabel, hirePath} from './hiring';
-import {homepageFaqs, homepageSeo, homepageServices, supportingServices} from './home-content';
+import {companyDescription, homepageFaqs, homepageSeo, homepageServices, supportingServices} from './home-content';
 import {aboutFaqs, aboutSeo} from './about-content';
 import {softwareFaqs, softwareSeo, softwareServiceName} from './software-content';
 import {serviceCatalog, servicesOverviewSeo, type ServiceDetailContent} from './service-content';
@@ -24,7 +24,7 @@ export function pageMetadata(title: string, description: string, path: string, a
     description,
     ...(url ? {alternates: {canonical: url}} : {}),
     openGraph: {
-      title: fullTitle, description, type: 'website', siteName: companyName, locale: 'en_IN',
+      title: fullTitle, description, type: 'website', siteName: brandName, locale: 'en_IN',
       ...(url ? {url} : {}),
       ...(image ? {images: [{url: image, width: 1200, height: 630, type: 'image/png', alt: imageAlt}]} : {}),
     },
@@ -214,8 +214,12 @@ function companyStructuredData() {
   return [
       {
         '@type': 'Organization', '@id': organizationId, name: companyName,
-        description: homepageSeo.summary,
-        ...(absoluteUrl('/') ? {url: absoluteUrl('/'), logo: {'@type': 'ImageObject', url: absoluteUrl('/brand-icon.png'), width: 192, height: 192}} : {}),
+        alternateName: brandName, description: companyDescription,
+        ...(officialProfiles.length ? {sameAs: officialProfiles} : {}),
+        ...(absoluteUrl('/') ? {
+          url: absoluteUrl('/'),
+          logo: {'@type': 'ImageObject', '@id': id('logo'), url: absoluteUrl('/brand-icon.png'), width: 192, height: 192, caption: companyName},
+        } : {}),
         telephone: officePhone.replace(/\s/g, ''), email: contactEmail,
         address: {
           '@type': 'PostalAddress', streetAddress: office.street + ', ' + office.neighbourhood,
@@ -230,7 +234,7 @@ function companyStructuredData() {
         knowsAbout: serviceItems.map(service => service.title),
       },
       {
-        '@type': 'WebSite', '@id': id('website'), name: companyName,
+        '@type': 'WebSite', '@id': id('website'), name: brandName, alternateName: companyName,
         ...(absoluteUrl('/') ? {url: absoluteUrl('/')} : {}),
         inLanguage: 'en', publisher: {'@id': organizationId},
       },
@@ -273,7 +277,7 @@ export function homepageStructuredData() {
         '@type': 'WebPage', '@id': id('webpage'), name: homepageSeo.title,
         description: homepageSeo.description, inLanguage: 'en',
         ...(absoluteUrl('/') ? {url: absoluteUrl('/')} : {}),
-        isPartOf: {'@id': id('website')}, about: {'@id': organizationId},
+        isPartOf: {'@id': id('website')}, about: {'@id': organizationId}, publisher: {'@id': organizationId},
         mainEntity: {'@id': id('services')}, hasPart: [{'@id': id('faq')}],
       },
       {

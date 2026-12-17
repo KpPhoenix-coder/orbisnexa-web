@@ -9,6 +9,16 @@ function siteOrigin(value: string | undefined) {
 
 export const siteUrl = siteOrigin(process.env.NEXT_PUBLIC_SITE_URL);
 export const companyName = 'OrbisNest Technologies';
+export const brandName = 'OrbisNest';
+export const officialProfiles = [...new Set(
+  (process.env.NEXT_PUBLIC_ORGANIZATION_PROFILES || '').split(',').map(value => value.trim()).filter(Boolean).map(value => {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password || url.origin === siteUrl) {
+      throw new Error('Organization profiles must be external HTTPS URLs without credentials.');
+    }
+    return url.href;
+  })
+)];
 export const officePhone = '+91 9408679295';
 export const office = {
   street: 'B-405, Satva 5, near Haridarshan', neighbourhood: 'New Naroda',

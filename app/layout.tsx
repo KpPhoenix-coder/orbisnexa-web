@@ -10,7 +10,13 @@ export const metadata:Metadata={
   authors:[{name:companyName}],creator:companyName,publisher:companyName,
   category:'Technology',
   robots:{index:true,follow:true,googleBot:{index:true,follow:true,'max-image-preview':'large','max-snippet':-1,'max-video-preview':-1}},
-  icons:{icon:{url:'/brand-icon.png',type:'image/png'}},
+  icons:{
+    icon:[
+      {url:'/favicon.ico',type:'image/x-icon',sizes:'16x16 32x32 48x48'},
+      {url:'/brand-icon.png',type:'image/png',sizes:'192x192'},
+    ],
+    apple:{url:'/apple-touch-icon.png',type:'image/png',sizes:'180x180'},
+  },
   verification:{
     ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?{google:process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION}:{}),
     ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?{other:{'msvalidate.01':process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION}}:{}),
