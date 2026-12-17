@@ -1,6 +1,10 @@
 'use client';
 
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
+import {createPortal} from 'react-dom';
+import {Cookie} from 'lucide-react';
+import Link from 'next/link';
+import styles from './analytics-choice.module.css';
 import {container, preference, pushEvent} from '@/lib/measurement';
 
 function loadTags() {
@@ -15,6 +19,12 @@ function loadTags() {
 
 export function AnalyticsChoice() {
   const [open, setOpen] = useState(false);
+  const settings = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const fromFooter = useRef(false);
+  useEffect(() => {
+    if (open && fromFooter.current) panel.current?.focus({preventScroll:true});
+  }, [open]);
   const enabled = container && /^GTM-[A-Z0-9]+$/.test(container);
   useEffect(() => {
     if (!enabled || location.hostname !== 'orbisnest.com') return;
@@ -34,19 +44,29 @@ export function AnalyticsChoice() {
   }, [enabled]);
   if (!enabled) return null;
   function choose(allow: boolean) {
+    if (fromFooter.current) settings.current?.focus({preventScroll:true});
     setOpen(false);
     try { localStorage.setItem(preference, allow ? 'yes' : 'no'); } catch { return; }
     if (allow) loadTags();
     else if (document.getElementById('orbisnest-gtm')) location.reload();
   }
   return <>
-    <button type="button" onClick={() => setOpen(true)}>Cookie settings</button>
-    {open && <aside aria-label="Analytics cookies" style={{position:'fixed',bottom:16,left:16,zIndex:10000,maxWidth:'min(400px, 100vw - 32px)',padding:20,borderRadius:16,background:'#0b2043',color:'white',boxShadow:'0 6px 30px #09193240',fontSize:15,lineHeight:1.55}}>
-      We use optional Google Analytics cookies to measure page visits and completed inquiries and applications. You can change your choice in Cookie settings.
-      <div style={{display:'flex',gap:24,marginTop:12,fontWeight:700}}>
+    <button type="button" ref={settings} aria-expanded={open} onClick={() => {
+      fromFooter.current = true;
+      if (open) panel.current?.focus({preventScroll:true});
+      setOpen(true);
+    }}>Cookie settings</button>
+    {open && createPortal(<aside ref={panel} tabIndex={-1} aria-labelledby="cookie-title" className={styles.panel}>
+      <div className={styles.heading}>
+        <Cookie size={30} strokeWidth={1.8} aria-hidden/>
+        <strong id="cookie-title">Analytics cookies</strong>
+        <Link href="/privacy-policy/">Privacy policy</Link>
+      </div>
+      <p>May we use Google Analytics to count visits, inquiries and job applications?</p>
+      <div className={styles.actions}>
         <button type="button" onClick={() => choose(false)}>Decline</button>
         <button type="button" onClick={() => choose(true)}>Allow analytics</button>
       </div>
-    </aside>}
+    </aside>, document.body)}
   </>;
 }
