@@ -433,3 +433,17 @@
 }
 
 .nx-stack.is-offscreen .nx-marquee-track {animation-play-state:paused}
+
+@media (max-width: 767px) and (max-aspect-ratio: 4/5) {
+  .nx-particles { background-image: url('/responsive/scene-particles-portrait.webp'); }
+}
+
+/* Skip layout and paint below the fold while retaining section anchor targets. */
+@media screen and (max-width: 767px) {
+  .nexa-home > section:is(#about,#services,#industries,#process,#stack,#why-us,#engagement,#developers,#insights,#faq,#contact) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--estimated-height, 800px);
+  }
+  #services, #insights { --estimated-height: 1500px; }
+  #process, #industries, #engagement { --estimated-height: 1100px; }
+}
