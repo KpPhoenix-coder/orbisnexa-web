@@ -1,0 +1,76 @@
+.application-layout {
+  display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.38fr);
+  align-items:start;gap:clamp(16px,2vw,26px);
+}
+.application-layout .job-summary {position:sticky;top:92px;padding:32px 30px 108px}
+.job-summary h1 {font-size:clamp(30px,2.45vw,39px);margin:13px 0}
+.application-layout .job-summary>p:last-of-type {font-size:14px}
+.job-summary .job-facts {display:grid;grid-template-columns:auto 1fr;gap:14px 20px;color:white;font-size:14px;margin:20px 0}
+.job-summary .job-facts svg {color:#ffac78}
+.job-summary .job-skills li {background:#ffffff12;border:1px solid #ffffff1c;color:#f4f8ff}
+.job-summary>a {display:inline-flex;align-items:center;gap:7px;font-size:14px;color:#ffba87;margin-top:22px;font-weight:600}
+.job-summary>a:hover {text-decoration:underline}
+.application-page :is(.contact-form,.contact-success) {
+  background:white;padding:clamp(24px,2.4vw,38px);border-radius:22px;
+  border:1px solid #dce5ee;box-shadow:0 18px 42px -28px #1a335339;
+}
+.application-page .contact-success {padding-block:48px}
+.application-page .contact-success p+p {margin-top:14px}
+.application-page .job-apply {margin:24px auto 0}
+#job-application .contact-form-heading {margin-bottom:4px}
+#job-application small {font-weight:450;color:#5c6b81;font-size:12px}
+#job-application b {color:#b43c16}
+#job-application fieldset {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;border:0;padding:0;margin:0}
+#job-application h3,.apply-currentCTC ~ .apply-skills,.apply-resume,.apply-notes,.application-consent {grid-column:1/-1}
+#job-application h3 {
+  display:flex;align-items:center;gap:12px;color:#ac3a0b;
+  font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin:12px 0 0;
+}
+#job-application h3:after {content:'';height:1px;background:#e0e7f1;flex:1}
+#job-application .contact-control {gap:6px;font-size:13px}
+#job-application input:not([type=checkbox],[type=file],.contact-trap),#job-application select {padding-block:10px}
+#job-application input:not([type=checkbox],[type=file],.contact-trap) {padding-left:12px}
+#job-application .contact-dial>span {gap:5px;padding:0 9px}
+#job-application .contact-iso {display:inline}
+#job-application .contact-region,#job-application .contact-dial svg:first-child {display:none}
+#job-application .contact-phone {grid-template-columns:108px minmax(0,1fr)}
+#job-application textarea {min-height:72px;padding:10px 12px}
+.application-amount {position:relative}
+#job-application .application-amount input {padding-right:72px}
+.application-amount span {position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#5c6b81;font-size:12px;pointer-events:none}
+.application-file {
+  position:relative;display:flex;align-items:center;gap:10px;padding:14px;border-radius:12px;border:1px dashed #94aac6;
+  color:#314c71;background:#f7faff;overflow:hidden;
+}
+.application-file svg {flex:none;color:#d8460b}
+.application-file span {overflow-wrap:anywhere}
+.application-file b {margin-left:auto}
+.application-file:focus-within,.application-file:hover {outline:2px solid #d44c12;outline-offset:2px}
+#job-application .application-file input {position:absolute;inset:0;opacity:0;cursor:pointer;height:100%;padding:0}
+.application-file:has([aria-invalid=true]) {background:#fff7f0;border-color:#bd4109}
+.application-consent {display:flex;gap:10px;color:#4c607b;font-size:13px;line-height:1.65}
+#job-application .application-consent input {width:17px;height:17px;padding:0;accent-color:#092454;margin-top:2px;flex:none;cursor:pointer}
+.application-consent label {cursor:pointer}
+.application-consent a,.application-page .contact-error a {font-weight:600;text-decoration:underline;color:var(--brand-navy)}
+#job-application .contact-submit {margin-top:18px}
+@media(min-width:961px) and (max-width:1190px){
+  .application-layout .job-summary {padding:24px 19px 88px}
+  .job-summary .job-facts {font-size:13px;gap:9px}
+}
+@media(max-width:960px){
+  .application-layout {grid-template-columns:minmax(0,1fr)}
+  .application-layout .job-summary {position:relative;top:auto;padding:23px}
+  .job-summary:after,.application-layout .job-summary>p:last-of-type,.job-summary .job-skills {display:none}
+  .job-summary .job-facts {display:flex;margin:10px 0 0;gap:8px 16px;font-size:13px}
+  .job-summary h1 {margin:7px 0}
+  .job-summary>a {margin-top:14px;font-size:13px}
+}
+@media(max-width:610px){
+  #job-application fieldset {grid-template-columns:minmax(0,1fr);row-gap:13px}
+  .application-page :is(.contact-form,.contact-success),.application-layout .job-summary {padding:20px 16px;border-radius:18px}
+  .job-summary .job-facts {display:grid;font-size:12px;gap:9px}
+  .job-summary h1 {font-size:clamp(26px,8vw,30px)}
+  .application-page .contact-form-heading h2 {font-size:21px}
+  #job-application .contact-dial select {padding-inline:0}
+  #job-application .contact-submit {gap:10px;margin-top:14px}
+}

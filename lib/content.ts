@@ -9,16 +9,11 @@ export const services = [
 ['maintenance-support','Maintenance & Support','Keep applications useful as business requirements evolve.','Bug fixes|Performance tuning|Release support','Review existing architecture|Prioritize improvements|Plan safe releases']
 ].map(([slug,title,description,features,steps])=>({slug,title,description,features:features.split('|'),steps:steps.split('|')}));
 export const industries = [
-['healthcare','Healthcare','Simplify administrative workflows and improve access to information.','Appointment scheduling|Patient portals|Role-based access'],
-['real-estate','Real Estate','Bring property information and customer follow-ups into a connected workflow.','Property listings|Lead tracking|Document workflows'],
-['education','Education','Help institutions coordinate learning and administrative tasks.','Learning portals|Admissions workflows|Student dashboards'],
-['retail-ecommerce','Retail & E-commerce','Connect product discovery, orders and customer service.','Online storefronts|Inventory integrations|Order dashboards'],
-['logistics','Logistics','Improve visibility across operational activities and handoffs.','Shipment tracking|Dispatch dashboards|Partner portals']
+['healthcare','Healthcare','Manage appointments, patient access and lab reports in one place for clinics and diagnostic labs.','Appointment scheduling|Patient portals|Role-based access'],
+['real-estate','Real Estate','Connect property listings to your CRM so agents can track enquiries, book viewings and follow up with buyers.','Property listings|Lead tracking|Document workflows'],
+['education','Education','Let students apply online, access course materials and track their progress from a personal dashboard.','Learning portals|Admissions workflows|Student dashboards'],
+['retail-ecommerce','Retail & E-commerce','Sync stock across stores and warehouses so shoppers see what’s available and staff can manage orders and returns.','Online storefronts|Inventory integrations|Order dashboards'],
+['logistics','Logistics','Give dispatchers a live view of assigned loads and let customers track shipments from pickup to delivery.','Shipment tracking|Dispatch dashboards|Partner portals']
 ].map(([slug,title,description,features])=>({slug,title,description,features:features.split('|')}));
-export const posts = [
-{slug:'custom-crm-or-off-the-shelf',title:'Custom CRM or off-the-shelf CRM?',description:'How to choose a CRM that fits your sales process.',body:['Start by mapping the actual stages of a sale, including handoffs, approvals and follow-ups. Identify which steps require manual work and which reports managers need.','An existing CRM can be a good fit when your process is standard. Custom development becomes worth exploring when integrations, permissions or workflows are difficult to support with configuration alone.','Compare total costs over time, including migration, training, hosting and maintenance. Test the most important workflow before committing to a full rollout.']},
-{slug:'ai-automation-first-steps',title:'Where to start with AI automation',description:'A practical framework for selecting your first automation project.',body:['Choose a repetitive task with clear inputs and outputs. Measure the time spent today and the cost of mistakes.','Prototype on representative data, keeping sensitive information protected. Define when the system must ask a person for review.','Evaluate accuracy, latency and operating cost before expanding. Maintain logs and a fallback process so the workflow remains reliable.']},
-{slug:'planning-a-business-website',title:'Planning a business website that works',description:'The essentials of a useful, search-friendly website.',body:['Identify your audience and the action each page should support. Organize services into dedicated pages with clear descriptions.','Prioritize mobile navigation, readable typography, accessible controls and fast loading. Write unique page titles and descriptive headings.','Before launch, test forms, links and analytics. Review content regularly as your services and customer needs evolve.']}
-];
 export const nav=[['Home','/'],['Services','/services/'],['Industries','/industries/'],['Portfolio','/portfolio/'],['About','/about/'],['Blog','/blog/']];
 export {siteUrl} from './site-config';

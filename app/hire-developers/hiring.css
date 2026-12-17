@@ -1,0 +1,94 @@
+.hire-page .sw-hero {
+  padding-top:24px;
+  background:radial-gradient(ellipse 55% 96% at 89% 88%,#e7eff9,transparent);
+}
+.hire-page .sw-breadcrumb {margin-bottom:28px}
+.hire-page .sw-hero-grid {grid-template-columns:1.04fr 1fr;gap:clamp(32px,5vw,78px)}
+.hire-page h1 {font-size:clamp(36px,4.05vw,58px);margin:16px 0 20px;letter-spacing:-.055em}
+.hire-page h1 span {display:block}
+.hire-page .sw-hero .sw-description {max-width:58ch;font-size:clamp(16px,1.2vw,18px);line-height:1.7}
+.hire-photo {position:relative;isolation:isolate;margin:0 10px 9px 0}
+.hire-photo::before {
+  content:"";position:absolute;inset:12% -10px -10px 12%;z-index:-1;
+  border-radius:28px;background:linear-gradient(120deg,#ffeade 42%,#ffd1b5 72%,#ff7840);
+}
+.hire-photo img {
+  display:block;width:100%;height:auto;aspect-ratio:1.68;object-fit:cover;object-position:45% center;
+  border-radius:24px;box-shadow:0 18px 40px -25px #132f598f;
+}
+.hire-photo a {
+  position:absolute;bottom:7%;left:5%;display:inline-flex;align-items:center;gap:11px;
+  background:#fff;color:var(--brand-navy);border-radius:30px;padding:12px 18px;
+  box-shadow:0 8px 22px #071d4930;font-size:14px;font-weight:700;line-height:1.45;
+}
+.hire-photo svg:first-child {color:var(--brand-orange-deep)}
+.hire-photo a:hover {color:var(--brand-orange-deep)}
+.hire-page .sw-heading-row {gap:20px}
+.hire-page .sw-heading-row h2 {margin-top:10px}
+.hire-page .sw-heading-row .sw-description {max-width:54ch;margin:0}
+.hire-roles {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+}
+.hire-role {
+  padding:clamp(20px,1.8vw,28px);border:1px solid #dfe6f1;border-radius:20px;
+  background:linear-gradient(140deg,#f7f9fd 0%,white 75%);
+  transition:box-shadow .2s,border-color .2s,transform .2s;
+}
+.hire-tools {display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.hire-tools img {width:27px;height:27px;object-fit:contain}
+.hire-tools span {
+  margin-left:auto;display:grid;place-items:center;border-radius:50%;width:36px;height:36px;
+  background:#fff;box-shadow:inset 0 0 0 1px #dae2ed;transition:background .2s,color .2s;
+}
+.hire-role:is(:hover,:focus-visible) {border-color:#f4a883;box-shadow:0 12px 28px -18px #182e5140}
+.hire-role:is(:hover,:focus-visible) .hire-tools span {background:var(--brand-navy);color:#fff;box-shadow:none}
+.hire-page :is(.hire-role,.hire-models) h3 {font-size:clamp(18px,1.45vw,21px);margin:0 0 7px}
+.hire-page :is(.hire-role,.hire-models) p {color:#536582;font-size:15px;line-height:1.65}
+.hire-page .sw-fit-grid {grid-template-columns:.85fr 1.15fr;gap:8%}
+.hire-page .sw-fit-grid h2 {max-width:17ch}
+.hire-models>div {display:flex;gap:18px;align-items:flex-start}
+.hire-models>div+div {border-top:1px solid #d8e0eb;margin-top:17px;padding-top:17px}
+.hire-models .sw-soft-icon {background:white;border:1px solid #e3e7ef}
+.hire-page .sw-faq-list {gap:10px}
+.hire-page .sw-faq-list summary {padding:18px 22px}
+.hire-page .sw-faq-list details>p {padding:0 22px 19px;line-height:1.65}
+@media(prefers-reduced-motion:no-preference) {
+  .hire-role:hover {transform:translateY(-3px)}
+}
+@media(max-width:1100px) {
+  .hire-photo img {aspect-ratio:1.3}
+  .hire-page .sw-hero .sw-actions {gap:18px}
+  .hire-page .sw-hero .sw-button {padding:15px 20px}
+}
+@media(max-width:991px) {
+  .hire-roles {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hire-page .sw-heading-row {gap:12px}
+  .hire-page .sw-fit-grid {grid-template-columns:1fr;gap:24px}
+  .hire-page .sw-fit-grid h2 {max-width:none}
+  .hire-page .sw-hero-grid {gap:22px}
+  .hire-page .sw-hero .sw-actions {gap:15px;margin-top:22px}
+  .hire-page .sw-hero .sw-button {padding:13px 16px}
+  .hire-page .sw-hero .sw-text-link {font-size:13px;gap:5px}
+  .hire-photo img {aspect-ratio:1.05}
+}
+@media(max-width:760px) {
+  .hire-page .sw-hero-grid {grid-template-columns:1fr;gap:27px}
+  .hire-page h1 {font-size:clamp(29px,8.35vw,42px);margin:12px 0 15px}
+  .hire-page .sw-hero {padding-top:18px;padding-bottom:32px}
+  .hire-page .sw-hero .sw-description {font-size:15px;line-height:1.65}
+  .hire-photo {margin-right:6px}
+  .hire-photo img {aspect-ratio:1.8;border-radius:18px}
+  .hire-photo::before {bottom:-6px;right:-6px;border-radius:20px}
+  .hire-photo a {gap:8px;padding:11px 14px;font-size:13px}
+  .hire-page .sw-faq-list summary {padding:16px 18px}
+  .hire-page .sw-faq-list details>p {padding:0 18px 18px}
+  .hire-models>div {gap:13px}
+  .hire-models .sw-soft-icon {width:39px;height:39px}
+}
+@media(max-width:630px) {
+  .hire-roles {grid-template-columns:1fr;gap:12px}
+  .hire-role {padding:18px;border-radius:16px}
+  .hire-tools {gap:11px;margin-bottom:10px}
+  .hire-tools img {width:23px;height:23px}
+  .hire-page .hire-role p {font-size:14px}
+}

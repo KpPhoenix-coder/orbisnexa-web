@@ -8,7 +8,15 @@ function siteOrigin(value: string | undefined) {
 }
 
 export const siteUrl = siteOrigin(process.env.NEXT_PUBLIC_SITE_URL);
-export const companyName = 'OrbisNexa Technologies';
+export const companyName = 'OrbisNest Technologies';
+export const officePhone = '+91 9408679295';
+export const office = {
+  street: 'B-405, Satva 5, near Haridarshan', neighbourhood: 'New Naroda',
+  city: 'Ahmedabad', postalCode: '382330', region: 'Gujarat', country: 'India', countryCode: 'IN',
+};
+export const officeAddress = [
+  office.street, `${office.neighbourhood}, ${office.city} ${office.postalCode}, ${office.region}, ${office.country}`,
+];
 export const seoCity = process.env.NEXT_PUBLIC_SEO_CITY?.trim() || '';
 export const seoCountries = [...new Set((process.env.NEXT_PUBLIC_SEO_COUNTRIES || '').split(',').map(value => value.trim()).filter(Boolean))];
 export const serviceArea = [seoCity, ...seoCountries].filter(Boolean);

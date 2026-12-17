@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 184" fill="none">
+  <defs>
+    <linearGradient id="navy" x1=".18" x2=".62" y2="1">
+      <stop stop-color="#4369a7"/>
+      <stop offset=".36" stop-color="#1e407c"/>
+      <stop offset="1" stop-color="#071c48"/>
+    </linearGradient>
+    <linearGradient id="orange" x1=".2" x2=".6" y2="1">
+      <stop stop-color="#ffa064"/>
+      <stop offset=".5" stop-color="#ff6525"/>
+      <stop offset="1" stop-color="#e64406"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".32" y2="1">
+      <stop stop-color="white" stop-opacity=".62"/>
+      <stop offset=".8" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="190%" height="200%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="2" dy="9" stdDeviation="7" flood-color="#0b2458" flood-opacity=".18"/>
+    </filter>
+    <filter id="relief" x="-40%" y="-50%" width="200%" height="220%" color-interpolation-filters="sRGB">
+      <feDropShadow dx=".5" dy="2" stdDeviation="1" flood-color="#071d49" flood-opacity=".32"/>
+    </filter>
+    <path id="question" d="M74 21H161Q190 21 190 50V99Q190 126 161 126H107L70 149Q63 153 64 145L67 125Q42 121 42 96V52Q42 21 74 21Z"/>
+    <path id="reply" d="M170 75H235Q257 75 257 98V127Q257 146 238 149L241 164Q242 170 236 167L208 149H170Q149 149 149 127V98Q149 75 170 75Z"/>
+    <path id="spark" d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10"/>
+  </defs>
+  <path d="M31 78C-52 145 69 161 194 109S295 8 210 35" stroke="#bacbe5" stroke-width="1.4" stroke-dasharray="3 6" stroke-linecap="round"/>
+  <g transform="rotate(-8 116 76)" filter="url(#shadow)">
+    <use href="#question" x="2" y="5" fill="#061738"/>
+    <use href="#question" fill="url(#navy)" stroke="url(#shine)" stroke-width="2"/>
+    <g stroke="#fff" stroke-width="11" stroke-linecap="round" filter="url(#relief)">
+      <path d="M97 58C101 39 135 40 134 60C134 72 116 73 116 84"/>
+      <path d="M116 101v1" stroke-width="13"/>
+    </g>
+  </g>
+  <g transform="rotate(8 204 113)" filter="url(#shadow)">
+    <use href="#reply" x="-1" y="4" fill="#cc3c08"/>
+    <use href="#reply" fill="url(#orange)" stroke="url(#shine)" stroke-width="2"/>
+    <g fill="white" filter="url(#relief)">
+      <circle cx="182" cy="112" r="6"/><circle cx="203" cy="112" r="6"/><circle cx="224" cy="112" r="6"/>
+    </g>
+  </g>
+  <use href="#spark" x="219" y="33" fill="#ff6524"/>
+  <use href="#spark" x="279" y="107" fill="#335892"/>
+  <use href="#spark" x="22" y="61" fill="#ff9864"/>
+  <circle cx="29" cy="131" r="4" fill="#ff6e2b"/>
+  <circle cx="263" cy="60" r="3.5" fill="#6f91bc"/>
+</svg>

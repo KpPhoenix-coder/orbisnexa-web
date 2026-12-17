@@ -1,29 +1,29 @@
-import {companyName, serviceAreaText} from './site-config';
+import {companyName, office, serviceAreaText} from './site-config';
 
 export const homepageSeo = {
-  title: 'Custom Software, Web & AI Development | OrbisNexa',
-  description: `OrbisNexa builds custom software, websites, mobile apps, CRM systems and AI automation${serviceAreaText ? ` for businesses in ${serviceAreaText}` : ' for businesses'}. Discuss your project with our team.`,
+  title: `Software Development Company in ${office.city} | OrbisNest`,
+  description: `OrbisNest builds custom software, websites, mobile apps, CRM systems and AI automation in ${office.city}, ${office.country}. Explore our work and discuss your project.`,
   heading: 'Software, Web &',
   accent: 'AI Development.',
-  summary: `${companyName} designs and develops custom software, websites, mobile apps, CRM systems and AI automation${serviceAreaText ? ` for businesses in ${serviceAreaText}` : ' for businesses'}. Connect your customer experience, data and everyday workflows with a solution built around your requirements.`,
+  summary: `${companyName} builds custom software, websites, mobile apps and CRM systems${serviceAreaText ? ` for businesses in ${serviceAreaText}` : ' for businesses'}. We connect your existing tools and use AI automation for tasks such as reading invoices and routing customer enquiries.`,
 };
 
 export const homepageServices = [
-  {slug: 'web-development', title: 'Website & Web App Development', description: 'Responsive business websites, e-commerce stores and web portals built for clear navigation, accessible content and useful customer journeys.'},
-  {slug: 'mobile-app-development', title: 'Mobile App Development', description: 'Customer-facing and internal mobile applications, from early prototypes to cross-platform experiences with connected backend systems and APIs.'},
-  {slug: 'ai-automation', title: 'AI Automation & Assistants', description: 'Document-aware AI assistants, information extraction and workflow automation, with human review and evaluation planned around the task.'},
-  {slug: 'crm-development', title: 'Custom CRM Development', description: 'Customer relationship management systems that bring leads, sales pipelines, follow-ups, reporting and business integrations into one workspace.'},
-  {slug: 'ui-ux-design', title: 'UI/UX & Product Design', description: 'User journeys, wireframes, interactive prototypes and reusable design systems that make websites and applications easier to understand and use.'},
-  {slug: 'software-development', title: 'Custom Software Development', description: 'Business applications, SaaS platforms and operations tools designed around your requirements, permissions, data flows and existing systems.'},
+  {slug: 'web-development', title: 'Website & Web App Development', description: 'Build a responsive website, online store or portal that makes it easy for customers to take action.'},
+  {slug: 'mobile-app-development', title: 'Mobile App Development', description: 'Give customers and teams mobile apps that connect to your existing systems.'},
+  {slug: 'ai-automation', title: 'AI Automation & Assistants', description: 'Extract data from documents and automate routine tasks with human review where needed.'},
+  {slug: 'crm-development', title: 'Custom CRM Development', description: 'Track leads, sales conversations and follow-ups in one shared workspace.'},
+  {slug: 'ui-ux-design', title: 'UI/UX & Product Design', description: 'Test ideas with interactive prototypes and build a consistent design system.'},
+  {slug: 'software-development', title: 'Custom Software Development', description: 'Create SaaS platforms and internal tools around your workflows, roles and data.'},
 ];
 
 export const supportingServices = [
-  {slug: 'api-integration', title: 'API Integration', description: 'Connect your CRM, website and business tools through APIs, webhooks and data synchronization.'},
-  {slug: 'maintenance-support', title: 'Maintenance & Support', description: 'Plan bug fixes, performance improvements and future releases for your website or application.'},
+  {slug: 'api-integration', title: 'API Integration', description: 'Keep your website, CRM and business tools in sync with APIs and webhooks.'},
+  {slug: 'maintenance-support', title: 'Maintenance & Support', description: 'Fix bugs, improve performance and plan updates for your website or app.'},
 ];
 
 export const homepageFaqs = [
-  ['What services does OrbisNexa Technologies provide?', 'OrbisNexa Technologies provides custom software development, website and web app development, mobile app development, CRM development, AI automation, UI/UX design, API integration, and maintenance and support. The scope and deliverables are agreed around your business requirements.'],
+  ['What services does OrbisNest Technologies provide?', 'OrbisNest Technologies provides custom software development, website and web app development, mobile app development, CRM development, AI automation, UI/UX design, API integration, and maintenance and support. The scope and deliverables are agreed around your business requirements.'],
   ['Can you build custom software or a CRM around our business process?', 'Yes. We start by mapping your users, sales stages, data and approval workflows. A custom application or CRM can then be designed around the required features, permissions, reporting and connections to your existing systems.'],
   ['How can AI automation help with everyday business work?', 'AI automation can help with document processing, finding information and repetitive workflows. We identify a defined use case, prototype with representative data, and evaluate accuracy, operating cost and human review requirements before expanding it.'],
   ['How long does a software, website or mobile app project take?', 'The timeline depends on scope, design requirements, integrations and technical complexity. During discovery, we agree on priorities, milestones and dependencies so the delivery plan reflects the work your project needs.'],

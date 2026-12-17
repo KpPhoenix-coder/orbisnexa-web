@@ -1,14 +1,105 @@
+import {projectImage} from '@/lib/image-sources';
 import Link from 'next/link';
-import {ArrowRight,ArrowUpRight,LayoutDashboard,Users,Workflow,Check,Plus,Search,Bell,MoreHorizontal,Sparkles,FileText,ShieldCheck,MessageSquare,Layers3,CalendarDays,ChevronRight} from 'lucide-react';
+import {ArrowDown, ArrowUpRight, Plus} from 'lucide-react';
 import './portfolio-showcase.css';
-function CRMPreview(){return <div className="pf-preview pf-crm-preview" aria-hidden="true"><div className="pf-browser"><div className="pf-browser-bar"><span><i/><i/><i/></span><small>nexacrm / workspace</small><span className="pf-demo-label">CONCEPT PREVIEW</span></div><div className="pf-app"><aside className="pf-app-sidebar"><div className="pf-app-brand"><Layers3 size={17}/> nexa<span>crm</span></div><div className="pf-sidebar-item active"><LayoutDashboard size={13}/> Overview</div><div className="pf-sidebar-item"><Users size={13}/> Contacts</div><div className="pf-sidebar-item"><Workflow size={13}/> Pipeline</div><div className="pf-sidebar-item"><CalendarDays size={13}/> Activities</div><div className="pf-sidebar-bottom"><span>N</span><small>Your workspace<br/><strong>Sales team</strong></small></div></aside><div className="pf-app-main"><div className="pf-app-toolbar"><span>Workspace <ChevronRight size={10}/> Overview</span><span><Search size={12}/><Bell size={12}/><i>JD</i></span></div><div className="pf-dashboard-title"><div><small>YOUR DAY, AT A GLANCE</small><h4>Good morning, team.</h4></div><span><Plus size={11}/> Add lead</span></div><div className="pf-kpis">{[['Active leads','24','In your pipeline'],['Follow-ups','12','Keep things moving'],['Open opportunities','08','Ready for the next step']].map(([t,n,s])=><div key={t}><small>{t}</small><strong>{n}<ArrowUpRight size={14}/></strong><span>{s}</span></div>)}</div><div className="pf-pipeline-heading"><strong>Your pipeline</strong><span>This week <MoreHorizontal size={13}/></span></div><div className="pf-kanban">{[['New leads','Discovery call','Website inquiry'],['In conversation','Product walkthrough','Project discussion'],['Proposal','Scope review','Ready for approval']].map(([t,a,b],i)=><div className="pf-kanban-column" key={t}><div><i/><strong>{t}</strong><span>02</span></div>{[a,b].map((s,j)=><article key={s}><span className={'pf-pipeline-tag tag-'+i}>{['NEW','IN PROGRESS','REVIEW'][i]}</span><h5>{s}</h5><p>{['Follow up on requirements','Plan the next conversation'][j]}</p><div><span>{['AK','JD','MS'][(i+j)%3]}</span><small><CalendarDays size={8}/> Next step scheduled</small></div></article>)}</div>)}</div><div className="pf-sample-data"><i/> Illustrative interface · sample data</div></div></div></div><div className="pf-floating-note"><span><Check size={14}/></span><div><strong>Clarity at every stage.</strong><small>One view of every conversation.</small></div></div></div>}
-function AssistantPreview(){return <div className="pf-preview pf-assistant-preview" aria-hidden="true"><div className="pf-assistant-orbit"/><div className="pf-assistant-window"><div className="pf-mini-window-heading"><span><Sparkles size={14}/> NexaAssist</span><small>YOUR KNOWLEDGE, CONNECTED</small></div><div className="pf-user-bubble">Where can I find the onboarding checklist?<span>JD</span></div><div className="pf-ai-answer"><span><Sparkles size={14}/></span><div><strong>Here’s a useful starting point.</strong><i/><i/><i/><div className="pf-source-chip"><FileText size={11}/> Team onboarding guide <ArrowUpRight size={10}/></div></div></div><div className="pf-review-note"><ShieldCheck size={12}/> Sources visible. Human review built in.</div></div><div className="pf-assistant-spark spark-one">✦</div><div className="pf-assistant-spark spark-two">✦</div></div>}
-function PortalPreview(){return <div className="pf-preview pf-portal-preview" aria-hidden="true"><div className="pf-portal-window"><div className="pf-mini-window-heading"><span><LayoutDashboard size={13}/> Customer workspace</span><small>MY ACCOUNT</small></div><div className="pf-portal-welcome"><strong>Everything you need.<br/>Right where you need it.</strong><span>Your requests, documents and updates.</span></div><div className="pf-request"><span className="pf-request-symbol"><FileText size={13}/></span><div><strong>Website update</strong><small>Request #1042</small></div><span className="pf-status">In progress</span></div><div className="pf-request"><span className="pf-request-symbol"><MessageSquare size={13}/></span><div><strong>Support request</strong><small>Request #1041</small></div><span className="pf-status done">Resolved</span></div></div><div className="pf-portal-phone"><i/><span className="pf-phone-brand">NEXA / PORTAL</span><span className="pf-phone-avatar">JD</span><strong>Hello, Jordan.</strong><small>Your next update is here.</small><div><Check size={15}/><span>Request received</span></div><div><MessageSquare size={15}/><span>Team is on it</span></div><span className="pf-phone-button">View your requests →</span></div></div>}
 
+import {projectPath, projects, portfolioFaqs} from '@/lib/portfolio-content';
+import {portfolioStructuredData, serializeJsonLd} from '@/lib/seo';
 
-const projects = [
- {name:'NexaCRM',label:'Sales CRM Workspace',title:'Connected CRM for Modern Sales Teams',description:'Bring leads, customer conversations and follow-ups into one organized workspace. A custom CRM concept that helps teams manage their pipeline and see the next step clearly.',preview:CRMPreview,href:'/services/crm-development/',theme:'crm'},
- {name:'NexaAssist',label:'AI Knowledge Assistant',title:'AI-Powered Knowledge & Operations Assistant',description:'Make business knowledge easier to find and use. A document-aware assistant concept with visible sources and human review for important decisions.',preview:AssistantPreview,href:'/services/ai-automation/',theme:'assistant'},
- {name:'NexaPortal',label:'Customer Portal App',title:'Customer Self-Service Web Portal',description:'Keep customers connected with requests, shared documents and progress updates in one place. Designed for a consistent experience on desktop and mobile.',preview:PortalPreview,href:'/services/web-development/',theme:'portal'},
-];
-export function PortfolioShowcase(){return <section className="nx-section pf-section" id="portfolio" aria-labelledby="portfolio-heading"><div className="nx-container"><div className="pf-section-heading"><div><p className="nx-eyebrow">Our portfolio / solution concepts</p><h2 id="portfolio-heading">Digital solutions.<br/><span>Designed around your business.</span></h2><p className="pf-intro">Explore what thoughtful design and connected technology can make possible.</p></div><Link className="pf-view-all" href="/portfolio/">Explore portfolio <ArrowUpRight size={18}/></Link></div><div className="pf-project-grid">{projects.map(({name,label,title,description,preview:Preview,href,theme})=><article className={'pf-card pf-card-'+theme} key={name}><div className="pf-card-art" aria-hidden="true"><span className="pf-art-label">{label}</span><div className="pf-art-canvas">{theme==='crm'?<Preview/>:<div className="pf-device"><div className="pf-device-screen"><Preview/></div><div className="pf-device-chin"><span/></div><div className="pf-device-stand"/><div className="pf-device-base"/></div>}</div><span className="pf-art-project">{name}<small> / CONCEPT PREVIEW</small></span></div><div className="pf-card-copy"><h3>{title}</h3><p>{description}</p><div className="pf-card-bottom"><Link href={href} className="pf-card-link">Explore solution <ChevronRight size={21}/></Link><span className="pf-concept-label">Illustrative concept</span></div></div></article>)}</div><div className="pf-section-footer"><span>Have a project in mind? Let’s create your next digital experience.</span><Link href="/contact/">Discuss your project <ArrowRight size={16}/></Link></div></div></section>}
+import {ProjectSlider} from './project-slider';
+
+export function PortfolioShowcase({currentSlug}: {currentSlug?: string}) {
+  const index = projects.findIndex(project => project.slug === currentSlug);
+  const related = index >= 0;
+  const cards = related ? [...projects.slice(index + 1), ...projects.slice(0, index)] : projects;
+  return <section className={related ? 'related-work work-showcase' : 'nx-section work-showcase'}
+    id={related ? 'related-projects' : 'portfolio'} aria-labelledby="portfolio-heading" aria-roledescription="carousel">
+    <div className={related ? 'wrap' : 'nx-container'}>
+      <ProjectSlider key={currentSlug} title={related ? 'Related projects' : 'Web and software development projects'}>
+        {cards.map(project =>
+          <Link key={project.slug} className="work-card" href={projectPath(project)}>
+            <div className="work-art">
+              <img {...projectImage(project.image, true)} alt={project.alt} decoding="async" loading="lazy"/>
+            </div>
+            <div className="work-caption">
+              <div><span>{project.category}</span><h3>{project.short}</h3></div>
+              <ArrowUpRight aria-hidden/>
+            </div>
+          </Link>
+        )}
+      </ProjectSlider>
+    </div>
+  </section>;
+}
+
+export function PortfolioPage() {
+  const [lead, ...websites] = projects;
+  return <div className="folio">
+    <script id="portfolio-structured-data" type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeJsonLd(portfolioStructuredData())}}/>
+    <section className="folio-hero">
+      <div className="wrap folio-split">
+        <div className="folio-intro">
+          <p className="folio-label">OrbisNest portfolio</p>
+          <h1>Web &amp; Software <em>Projects<span>.</span></em></h1>
+          <p className="folio-deck">Explore our custom laboratory management software and business websites for exporters, accounting firms and financial service providers.</p>
+          <div className="folio-actions">
+            <Link href="/contact/">Start a project <ArrowUpRight size={19}/></Link>
+            <a href="#websites">View websites <ArrowDown size={16}/></a>
+          </div>
+        </div>
+        <article className="folio-lead">
+          <Link href={projectPath(lead)}>
+            <div className="folio-art">
+              <img {...projectImage(lead.image)} alt={lead.alt} fetchPriority="high"/>
+            </div>
+            <div className="folio-caption">
+              <div><h2>{lead.name}</h2><small>Laboratory SaaS</small></div>
+              <span className="folio-arrow"><ArrowUpRight/></span>
+            </div>
+          </Link>
+          <details className="folio-info"><summary>About LabOrbis</summary><p>{lead.summary}</p></details>
+        </article>
+      </div>
+    </section>
+    <section className="wrap folio-web" id="websites">
+      <p className="folio-label">Web development</p>
+      <h2>Business websites<span>.</span></h2>
+      <div className="folio-grid">
+        {websites.map(project =>
+          <article key={project.domain}>
+            <Link href={projectPath(project)}>
+              <div className="folio-art">
+                <img {...projectImage(project.image)} alt={project.alt} decoding="async" loading="lazy"/>
+              </div>
+              <div className="folio-caption">
+                <div><small>{project.category}</small><h3>{project.name}</h3></div>
+                <span className="folio-arrow"><ArrowUpRight/></span>
+              </div>
+            </Link>
+            <p>{project.summary}</p>
+          </article>
+        )}
+      </div>
+    </section>
+    <section className="folio-guide">
+      <div className="wrap">
+        <div>
+          <p className="folio-label">Project FAQs</p>
+          <h2>Planning a website or software project?</h2>
+          <nav aria-label="Related development services">
+            <Link href="/services/web-development/">Web development <ArrowUpRight size={17}/></Link>
+            <Link href="/services/software-development/">Custom software development <ArrowUpRight size={17}/></Link>
+          </nav>
+        </div>
+        <div className="folio-questions">
+          {portfolioFaqs.map(([question, answer]) =>
+            <details key={question}>
+              <summary>{question}<Plus size={17} aria-hidden/></summary>
+              <p>{answer}</p>
+            </details>
+          )}
+        </div>
+      </div>
+    </section>
+  </div>;
+}

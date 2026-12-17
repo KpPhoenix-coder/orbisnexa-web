@@ -1,8 +1,110 @@
 'use client';
+
 import Link from 'next/link';
-import {useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {usePathname} from 'next/navigation';
-import {Menu,X,ArrowRight,Plus,Mail,MessageCircle,Code2,Globe,Workflow} from 'lucide-react';
-import {services} from '@/lib/content';
-export function Header(){const [open,setOpen]=useState(false);const [servicesOpen,setServicesOpen]=useState(false);const pathname=usePathname();const homeLink=(hash:string)=>pathname==='/'?'#'+hash:'/#'+hash;const items=[['About Us',homeLink('about')],['Hire Developers',homeLink('developers')],['Portfolio',homeLink('portfolio')],['Blog','/blog/']];return <header className="site-header"><div className="site-container header-inner"><Link href="/" aria-label="OrbisNexa home" onClick={()=>setOpen(false)}><img src="/logo.png" alt="OrbisNexa Technologies" className="site-logo" width={220} height={60}/></Link><nav aria-label="Main navigation" className="desktop-nav"><Link href={items[0][1]}>About Us</Link><div className="services-dropdown" onPointerEnter={e=>{if(e.pointerType==='mouse')setServicesOpen(true)}} onPointerLeave={e=>{if(e.pointerType==='mouse'&&!e.currentTarget.contains(document.activeElement))setServicesOpen(false)}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setServicesOpen(false)}} onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();setServicesOpen(false);e.currentTarget.querySelector('button')?.focus()}}}><Link href="/services/">Services</Link><button aria-label="Toggle service menu" aria-expanded={servicesOpen} aria-controls="desktop-services" onClick={()=>setServicesOpen(v=>!v)}><Plus size={13}/></button>{servicesOpen&&<div id="desktop-services" className="services-menu">{services.map(s=><Link href={'/services/'+s.slug+'/'} key={s.slug} onClick={()=>setServicesOpen(false)}>{s.title}<ArrowRight size={13}/></Link>)}<Link href="/services/" onClick={()=>setServicesOpen(false)}>Explore all services <ArrowRight size={13}/></Link></div>}</div>{items.slice(1).map(([label,href])=><Link key={label} href={href}>{label}</Link>)}</nav><Link href="/contact/" className="site-contact-button">Get in touch</Link><button className="site-menu-button" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="mobile-navigation" onClick={()=>setOpen(v=>!v)}>{open?<X size={24}/>:<Menu size={24}/>}</button></div>{open&&<nav id="mobile-navigation" className="mobile-navigation site-container" aria-label="Mobile navigation">{[['Home','/'],items[0],['Services','/services/'],...items.slice(1),['Industries','/industries/'],['Contact Us','/contact/']].map(([label,href])=><Link key={label} href={href} onClick={()=>setOpen(false)}>{label}<ArrowRight size={15}/></Link>)}</nav>}</header>}
-export function Footer(){const email=process.env.NEXT_PUBLIC_CONTACT_EMAIL;return <footer className="site-footer"><div className="site-container footer-columns"><div className="footer-brand"><Link href="/" aria-label="OrbisNexa home"><img src="/logo.png" alt="OrbisNexa Technologies" width={210} height={58}/></Link><p>Software, websites, CRM and intelligent automation. Connected technology for your next chapter.</p><div className="footer-capabilities"><span aria-label="Software"><Code2 size={16}/></span><span aria-label="Web"><Globe size={16}/></span><span aria-label="Connected systems"><Workflow size={16}/></span></div></div><div><h2>Quick Links</h2>{[['About Us','/#about'],['Services','/services/'],['Industries','/industries/'],['Portfolio','/portfolio/'],['Blog','/blog/'],['Contact Us','/contact/']].map(([t,u])=><Link href={u} key={t}>{t}</Link>)}</div><div><h2>Our Services</h2>{[services[1],services[4],services[3],services[2],services[5],services[0]].map(s=><Link href={'/services/'+s.slug+'/'} key={s.slug}>{s.title}</Link>)}</div><div><h2>Build With Us</h2>{[['Dedicated Development','/#developers'],['Fixed Scope Projects','/#engagement'],['API Integration','/services/api-integration/'],['Maintenance & Support','/services/maintenance-support/'],['Our Process','/#process']].map(([t,u])=><Link href={u} key={t}>{t}</Link>)}</div><div className="footer-contact"><h2>Get in Touch</h2><Link href="/contact/"><MessageCircle size={17}/><span><small>YOUR NEXT PROJECT</small>Start a conversation</span></Link><Link href={email?'mailto:'+email:'/contact/'}><Mail size={17}/><span><small>EMAIL US</small>{email||'Prepare a project inquiry'}</span></Link><p>Tell us what you want to build. We’ll help you plan the next step.</p></div></div><div className="site-container footer-bottom"><span>© {new Date().getFullYear()} OrbisNexa Technologies. All rights reserved.</span><div><Link href="/privacy-policy/">Privacy Policy</Link><Link href="/terms/">Terms of Use</Link></div></div></footer>}
+import {Menu, X, ArrowUpRight, ArrowRight, ChevronDown, CodeXml, Globe, Smartphone, Workflow, BrainCircuit, PenTool, Cable, LifeBuoy, HeartPulse, Building2, GraduationCap, ShoppingBag, Truck} from 'lucide-react';
+import {services, industries} from '@/lib/content';
+import './header.css';
+
+const details: Record<string,[typeof Globe,string]> = {
+  healthcare:[HeartPulse,'Patient portals and appointments'],
+  'real-estate':[Building2,'Property listings and lead tracking'],
+  education:[GraduationCap,'Learning portals and admissions'],
+  'retail-ecommerce':[ShoppingBag,'Online stores, inventory and orders'],
+  logistics:[Truck,'Shipment tracking and dispatch'],
+  'software-development':[CodeXml,'SaaS platforms and business tools'],
+  'web-development':[Globe,'Websites, stores and portals'],
+  'crm-development':[Workflow,'Sales pipelines and customer data'],
+  'ai-automation':[BrainCircuit,'AI assistants and automated workflows'],
+  'mobile-app-development':[Smartphone,'Apps for iOS and Android'],
+  'ui-ux-design':[PenTool,'Research, prototypes and interfaces'],
+  'api-integration':[Cable,'Connect your apps and data'],
+  'maintenance-support':[LifeBuoy,'Updates, fixes and performance'],
+};
+
+const menus = [
+  {key:'services',label:'Services',caption:'Our services',items:services},
+  {key:'industries',label:'Industries',caption:'Industries we serve',items:industries},
+] as const;
+
+export function Header(){
+  const path = usePathname()?.replace(/\/$/,'') || '/';
+  const [mobile,setMobile] = useState(false);
+  const [expanded,setExpanded] = useState('');
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  function close(){setMobile(false);setExpanded('')}
+  useEffect(close,[path]);
+  useEffect(()=>{
+    const media = window.matchMedia('(max-width: 980px)');
+    const outside = (event:PointerEvent)=>{
+      if(!header.current?.contains(event.target as Node)) close();
+    };
+    media.addEventListener('change',close);
+    document.addEventListener('pointerdown',outside);
+    return ()=>{
+      media.removeEventListener('change',close);
+      document.removeEventListener('pointerdown',outside);
+    };
+  },[]);
+  const link = (label:string,href:string,small=false)=>
+    <Link className={small?'nav-extra':undefined} href={href}
+      aria-current={path===href.replace(/\/$/,'')?'page':href!=='/' && path.startsWith(href)?'location':undefined}>
+      {label}<ArrowRight size={16} aria-hidden/>
+    </Link>;
+
+  return <header className="site-header" ref={header}
+    onClick={e=>{if((e.target as Element).closest('a'))close()}}
+    onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))close()}}
+    onKeyDown={e=>{
+      if(e.key!=='Escape')return;
+      if(expanded){setExpanded('');document.getElementById(expanded+"-toggle")?.focus()}
+      else if(mobile){close();toggle.current?.focus()}
+    }}>
+    <div className="site-container header-inner">
+      <Link href="/" aria-label="OrbisNest home"><img src="/responsive/orbisnest-logo-540.webp" alt="OrbisNest Technologies" className="site-logo" width={180} height={60}/></Link>
+      <button ref={toggle} className="site-menu-button" aria-label={mobile?'Close menu':'Open menu'} aria-expanded={mobile}
+        aria-controls="main-navigation" onClick={()=>{setMobile(!mobile);setExpanded('')}}>
+        {mobile?<X size={21}/>:<Menu size={21}/>}
+      </button>
+      <nav id="main-navigation" aria-label="Main navigation" data-open={mobile}>
+        {link('Home','/',true)}
+        {link('About Us','/about/')}
+        {menus.map(({key,label,caption,items})=>{
+          const active = expanded===key;
+          const root = '/'+key;
+          const dismiss = ()=>setExpanded(current=>current===key?'':current);
+          return <div key={key} className="services-dropdown"
+            onPointerEnter={e=>{if(e.pointerType==='mouse'&&!mobile)setExpanded(key)}}
+            onPointerLeave={e=>{if(e.pointerType==='mouse'&&!mobile&&!e.currentTarget.querySelector('.nav-panel :focus-visible'))dismiss()}}
+            onBlur={e=>{if(!mobile&&!e.currentTarget.contains(e.relatedTarget))dismiss()}}>
+            <div className="service-trigger" data-active={path.startsWith(root)}>
+              <Link href={root+'/'} aria-current={path===root?'page':undefined}>{label}</Link>
+              <button id={key+'-toggle'} aria-label={'Toggle '+key+' menu'} aria-expanded={active} aria-controls={key+'-links'}
+                onClick={()=>active?dismiss():setExpanded(key)}><ChevronDown size={17}/></button>
+            </div>
+            <div className="nav-panel" id={key+'-links'} hidden={!active}>
+              <div className="nav-caption">{caption}<Link href={root+'/'}>All {key} <ArrowRight size={15}/></Link></div>
+              <div className="nav-grid">
+                {items.map(({slug,title})=>{
+                  const [Icon,description]=details[slug] || [CodeXml,''];
+                  const url=root+'/'+slug;
+                  return <Link key={slug} href={url+'/'} aria-current={path===url?'page':undefined}>
+                    <Icon size={20} aria-hidden/><span>{title}<small>{description}</small></span>
+                  </Link>
+                })}
+              </div>
+            </div>
+          </div>
+        })}
+        {link('Hire Developers','/hire-developers/')}
+        {link('Portfolio','/portfolio/')}
+        {link('Careers','/careers/')}
+        {link('Blog','/blog/')}
+        {link('Contact Us','/contact/',true)}
+      </nav>
+      <Link href="/contact/" className="site-contact-button">Get in touch <ArrowUpRight size={17}/></Link>
+    </div>
+  </header>
+}

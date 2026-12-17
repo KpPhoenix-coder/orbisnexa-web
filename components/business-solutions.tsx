@@ -31,13 +31,13 @@ function ConnectedBusinessGraphic() {
     <span className="nx-solution-art-label"><Sparkles size={15}/> Connected by design</span>
     <div className="nx-solution-orbit"/>
     <svg className="nx-solution-connections" viewBox="0 0 600 430" preserveAspectRatio="none">
-      <defs><linearGradient id="solution-line" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ff6500" stopOpacity=".85"/><stop offset="1" stopColor="#ffa36b" stopOpacity=".2"/></linearGradient></defs>
+      <defs><linearGradient id="solution-line" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FF5000" stopOpacity=".85"/><stop offset="1" stopColor="#ffa36b" stopOpacity=".2"/></linearGradient></defs>
       <path d="M125 95H210Q235 95 235 120V175Q235 215 275 215H300M475 95H390Q365 95 365 120V175Q365 215 325 215H300M125 335H210Q235 335 235 310V255Q235 215 275 215H300M475 335H390Q365 335 365 310V255Q365 215 325 215H300"/>
       <g><circle cx="235" cy="150" r="4"/><circle cx="365" cy="150" r="4"/><circle cx="235" cy="280" r="4"/><circle cx="365" cy="280" r="4"/></g>
     </svg>
     <div className="nx-solution-node nx-solution-node-web"><span><Globe size={22}/></span>Web</div>
     <div className="nx-solution-node nx-solution-node-mobile"><span><Smartphone size={22}/></span>Mobile</div>
-    <div className="nx-solution-core"><img src="/logo.png" alt="" width={2023} height={649} loading="lazy" decoding="async"/><span>Your business, connected.</span></div>
+    <div className="nx-solution-core"><img src="/responsive/orbisnest-logo-540.webp" alt="" width={540} height={180} loading="lazy" decoding="async"/><span>Your business, connected.</span></div>
     <div className="nx-solution-node nx-solution-node-crm"><span><Database size={22}/></span>CRM</div>
     <div className="nx-solution-node nx-solution-node-ai"><span><BrainCircuit size={22}/></span>AI</div>
     <span className="nx-solution-art-caption">Thoughtful experiences. Connected systems.</span>
@@ -49,7 +49,7 @@ export function BusinessSolutions() {
     <div className="nx-container">
       <div className="nx-solutions-heading">
         <div><p className="nx-eyebrow">Built for your business</p><h2 id="solutions-heading">Your business.<br/><span>Better connected.</span></h2></div>
-        <p className="nx-description">From your first customer touchpoint to the systems behind it, OrbisNexa brings websites, apps, CRM and AI together around the way you work.</p>
+        <p className="nx-description">From your first customer touchpoint to the systems behind it, OrbisNest brings websites, apps, CRM and AI together around the way you work.</p>
       </div>
       <div className="nx-solutions-panel">
         <ConnectedBusinessGraphic/>

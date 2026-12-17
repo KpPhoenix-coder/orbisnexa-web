@@ -15,7 +15,7 @@
   border-radius:28px;
   background:radial-gradient(ellipse at 15% 45%,#143454,transparent 65%),#071c36;
   padding:24px;
-  box-shadow:0 24px 55px #061f4614;
+  box-shadow:0 24px 55px #071D4914;
   overflow:hidden;
 }
 .nx-solution-art{position:relative;min-height:450px;isolation:isolate}
@@ -41,7 +41,7 @@
   transform:translate(-50%,-50%);
   border:1px solid #ffffff08;
   border-radius:50%;
-  background:radial-gradient(ellipse,#ff650012,transparent 67%);
+  background:radial-gradient(ellipse,#FF500012,transparent 67%);
   box-shadow:0 0 0 30px #ffffff02;
   z-index:-1;
 }
@@ -86,16 +86,16 @@
   background:#fff;
   border:1px solid #ffd6bb;
   border-radius:19px;
-  box-shadow:0 0 0 8px #ff650008,0 15px 50px #00000026;
+  box-shadow:0 0 0 8px #FF500008,0 15px 50px #00000026;
 }
 .nx-solution-core img{width:100%;height:auto;display:block}
-.nx-solution-core>span{font-size:var(--font-caption);line-height:1.5;font-weight:500;color:#69788f;text-align:center}
+.nx-solution-core>span{font-size:var(--font-caption);line-height:1.5;font-weight:500;color:#54657e;text-align:center}
 .nx-solution-art-caption{position:absolute;left:0;right:0;bottom:5px;text-align:center;color:#8fa3bd;font-size:var(--font-caption)}
 .nx-solutions-list{display:flex;flex-direction:column;gap:12px;padding:8px 8px 8px 28px;border-left:1px solid #ffffff0d}
 .nx-solution-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:start;border:1px solid #ffffff12;border-radius:17px;background:#ffffff04;padding:22px;transition:background .2s,border-color .2s,transform .2s}
 .nx-solution-link:hover{background:#ffffff09;border-color:#ff9a605c;transform:translateX(3px)}
 .nx-solution-link:focus-visible{outline-color:#ffa36b;outline-offset:3px}
-.nx-solution-link-icon{display:grid;place-items:center;width:43px;height:43px;border:1px solid #ffa36b26;background:#ff650012;color:#ffb88c;border-radius:12px}
+.nx-solution-link-icon{display:grid;place-items:center;width:43px;height:43px;border:1px solid #ffa36b26;background:#FF500012;color:#ffb88c;border-radius:12px}
 .nx-solution-label{display:block;margin-bottom:7px;font-size:var(--font-label);line-height:1.5;font-weight:600;color:#ffb88c}
 .nexa-home .nx-solution-link h3{font-size:var(--font-h3);font-weight:700;line-height:1.35;letter-spacing:-.025em;color:#fff;margin:0 0 9px}
 .nx-solution-link p{color:#b4c3d6;font-size:var(--font-body);line-height:var(--line-body);margin:0}

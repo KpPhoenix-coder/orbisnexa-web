@@ -45,7 +45,7 @@ const logos = {
   "Jira": "jira"
 } as const;
 
-type TechnologyName = keyof typeof logos;
+export type TechnologyName = keyof typeof logos;
 const groups: {category: string; names: TechnologyName[]}[] = [
   {
     "category": "Front-end",
